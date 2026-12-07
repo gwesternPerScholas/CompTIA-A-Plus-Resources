@@ -1,609 +1,654 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A+ Acronym Drill</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        .card-flip { perspective: 1000px; }
-        .card-inner { transition: transform 0.6s; transform-style: preserve-3d; position: relative; }
-        .card-inner.flipped { transform: rotateY(180deg); }
-        .card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-        .card-back { transform: rotateY(180deg); position: absolute; inset: 0; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A+ Acronym Drill</title>
+<style>
+:root{
+  --bg:#0f172a; --card:#1e293b; --card2:#273449; --border:#334155;
+  --text:#e2e8f0; --muted:#94a3b8; --blue:#3b82f6; --purple:#8b5cf6;
+  --grad:linear-gradient(90deg,#3b82f6,#8b5cf6);
+  --good:#4ade80; --bad:#f87171; --warn:#facc15;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh}
+.hidden{display:none !important}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.5rem}
+.return-link{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
+.return-link:hover{color:var(--text)}
+.badge{background:rgba(139,92,246,.15);color:#c4b5fd;border:1px solid rgba(139,92,246,.4);padding:.25rem .75rem;border-radius:999px;font-size:.8rem;font-weight:600}
+.card{max-width:900px;margin:2rem auto;background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:2rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.title{text-align:center;margin-bottom:1.5rem}
+.title h1{margin:0 0 .5rem;font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title p{margin:0;color:var(--muted)}
+.mode-tabs{display:flex;justify-content:center;gap:.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem;flex-wrap:wrap}
+.mode-btn{background:none;border:none;color:var(--muted);padding:.75rem 1.25rem;font-size:1rem;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.mode-btn:hover{color:var(--text)}
+.mode-btn.active{color:var(--text);border-bottom-color:var(--purple)}
+.deck-label{text-align:center;color:var(--warn);font-size:.9rem;min-height:1.25rem;margin:0 0 .5rem}
+.flashcard{perspective:1000px;width:100%;max-width:500px;height:280px;margin:1rem auto}
+.flashcard-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
+.flashcard-inner.flipped{transform:rotateY(180deg)}
+.flashcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;border-radius:1rem;font-weight:600;background:var(--card2)}
+.flashcard-front{border:1px solid var(--blue);font-size:3rem;color:#fff}
+.flashcard-front small{font-size:.85rem;color:var(--muted);font-weight:500;margin-bottom:.5rem}
+.flashcard-back{border:1px solid var(--purple);font-size:1.6rem;line-height:1.5;transform:rotateY(180deg)}
+.card-nav{display:flex;justify-content:center;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{background:transparent;border:1px solid var(--border);color:var(--text);padding:.65rem 1.25rem;border-radius:.5rem;font-weight:600;cursor:pointer;font-size:.95rem}
+.btn:hover:not(:disabled){border-color:var(--purple);background:rgba(139,92,246,.15)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--grad);border:none;color:#fff}
+.btn.primary:hover:not(:disabled){filter:brightness(1.1);background:var(--grad)}
+.counter{background:var(--card2);border:1px solid var(--border);border-radius:.5rem;padding:.65rem 1.25rem;color:var(--muted);font-size:.95rem}
+.panel{background:var(--card2);border:1px solid var(--border);border-radius:.75rem;padding:1.5rem;margin-bottom:1.25rem}
+.panel h2{margin:0 0 .5rem;color:var(--warn);font-size:1.25rem}
+.panel .hint{margin:0 0 1rem;color:var(--muted);font-size:.9rem}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;color:var(--muted);font-size:.9rem}
+.quiz-head select{margin-left:.5rem;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:.4rem;padding:.25rem .5rem}
+.prompt{font-size:1.3rem;font-weight:600;margin:0 0 1.25rem}
+.quiz-options{display:flex;flex-direction:column;gap:.75rem}
+.quiz-option{text-align:left;width:100%;padding:.9rem 1rem;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:.5rem;cursor:pointer;font-size:.95rem;line-height:1.4}
+.quiz-option:hover:not(:disabled){border-color:var(--blue);background:rgba(59,130,246,.1)}
+.quiz-option:disabled{cursor:default}
+.quiz-option.correct{background:rgba(74,222,128,.15);border-color:var(--good);color:var(--good)}
+.quiz-option.incorrect{background:rgba(248,113,113,.15);border-color:var(--bad);color:var(--bad)}
+.score{text-align:center;font-size:1.1rem;font-weight:700;color:var(--good)}
+.speed{text-align:center}
+.speed .acr{font-size:3rem;font-weight:800;margin:0 0 1.25rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.speed input{width:100%;padding:.8rem 1rem;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:.5rem;font-size:1rem;margin-bottom:1rem}
+.speed input:focus{outline:none;border-color:var(--blue)}
+.feedback{font-weight:600;min-height:1.5rem}
+.feedback.good{color:var(--good)} .feedback.bad{color:var(--bad)} .feedback.warn{color:var(--warn)}
+.term-list{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-direction:column;gap:.5rem}
+.term-list li{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:.6rem 1rem}
+.term-list li.empty{background:none;border:none;color:var(--muted);padding:0}
+.term-list li.flawless{background:none;border:none;color:var(--good);padding:0}
+.term-list .a{font-weight:700;color:var(--warn)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border)}
+@media(max-width:768px){
+  .card{margin:1rem;padding:1.25rem}
+  .title h1{font-size:1.5rem}
+  .flashcard-front{font-size:2.25rem}
+  .flashcard-back{font-size:1.2rem}
+}
+</style>
 </head>
-<body class="bg-gray-900 text-white min-h-screen p-4">
-    <div class="max-w-2xl mx-auto">
-        <!-- Return link: change href to your main page URL -->
-        <div class="mb-4">
-            <a href="index.html" class="inline-block px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded text-blue-300">&larr; Back to Main Page</a>
-        </div>
+<body>
+<div class="topbar">
+  <a href="index.html" class="return-link">← Return to Main Page</a>
+  <span class="badge">CompTIA A+ · Acronym Drill</span>
+</div>
 
-        <!-- Header -->
-        <div class="text-center mb-8">
-            <h1 class="text-4xl font-bold mb-2">A+ Acronym Drill</h1>
-            <p class="text-gray-400">Master CompTIA A+ terminology &middot; <span id="termTotal">0</span> terms</p>
-        </div>
+<div class="card">
+  <div class="title">
+    <h1>A+ Acronym Drill</h1>
+    <p>Master CompTIA A+ terminology · <span id="termTotal">0</span> terms</p>
+  </div>
 
-        <!-- Mode Selector -->
-        <div class="flex gap-4 mb-8 justify-center flex-wrap">
-            <button id="flashcardBtn" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 rounded font-semibold">Flashcard</button>
-            <button id="quizBtn" class="px-6 py-2 bg-green-600 hover:bg-green-700 rounded font-semibold">Quiz</button>
-            <button id="speedBtn" class="px-6 py-2 bg-red-600 hover:bg-red-700 rounded font-semibold">Speed Drill</button>
-            <button id="missedBtn" class="px-6 py-2 bg-yellow-600 hover:bg-yellow-700 rounded font-semibold">Missed Terms (<span id="missedCount">0</span>)</button>
-        </div>
+  <div class="mode-tabs">
+    <button id="flashcardBtn" class="mode-btn active">Flashcard</button>
+    <button id="quizBtn" class="mode-btn">Quiz</button>
+    <button id="speedBtn" class="mode-btn">Speed Drill</button>
+    <button id="missedBtn" class="mode-btn">Missed Terms (<span id="missedCount">0</span>)</button>
+  </div>
 
-        <!-- Flashcard Mode -->
-        <div id="flashcardMode" class="hidden">
-            <p id="deckLabel" class="text-center text-sm text-yellow-400 mb-2 min-h-5"></p>
-            <div class="card-flip mb-6">
-                <div class="card-inner" id="flashcard">
-                    <div class="card-face bg-blue-700 p-8 rounded-lg text-center cursor-pointer min-h-64 flex items-center justify-center">
-                        <div>
-                            <p class="text-sm text-gray-300 mb-2">Click to reveal</p>
-                            <p id="flashcardAcronym" class="text-5xl font-bold">BIOS</p>
-                        </div>
-                    </div>
-                    <div class="card-face card-back bg-purple-700 p-8 rounded-lg text-center cursor-pointer min-h-64 flex items-center justify-center">
-                        <p id="flashcardDefinition" class="text-3xl font-semibold">Basic Input/Output System</p>
-                    </div>
-                </div>
-            </div>
-            <div class="flex gap-4 justify-center items-center flex-wrap">
-                <button id="prevBtn" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded">&larr; Previous</button>
-                <span id="cardCounter" class="px-4 py-2 bg-gray-800 rounded">1 / 1</span>
-                <button id="nextBtn" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded">Next &rarr;</button>
-                <button id="shuffleBtn" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded">Shuffle</button>
-                <button id="fullDeckBtn" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded hidden">Full Deck</button>
-            </div>
+  <!-- Flashcard -->
+  <div id="flashcardMode" class="hidden">
+    <p id="deckLabel" class="deck-label"></p>
+    <div class="flashcard">
+      <div class="flashcard-inner" id="flashcard">
+        <div class="flashcard-face flashcard-front">
+          <small>Click to reveal</small>
+          <div id="flashcardAcronym">BIOS</div>
         </div>
-
-        <!-- Quiz Mode -->
-        <div id="quizMode" class="hidden">
-            <div class="bg-gray-800 p-6 rounded-lg mb-6">
-                <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-                    <p class="text-sm text-gray-400">Question <span id="quizCounter">1</span> of <span id="quizTotal">10</span></p>
-                    <label class="text-sm text-gray-400">Length:
-                        <select id="quizLength" class="ml-2 bg-gray-700 text-white rounded px-2 py-1 border border-gray-600">
-                            <option value="10">10</option>
-                            <option value="25">25</option>
-                            <option value="50">50</option>
-                            <option value="all">All</option>
-                        </select>
-                    </label>
-                </div>
-                <p id="quizQuestion" class="text-2xl font-semibold mb-6">What does BIOS stand for?</p>
-                <div id="quizOptions" class="space-y-3"></div>
-            </div>
-            <div class="text-center">
-                <p id="quizScore" class="text-lg font-semibold text-green-400">Score: 0/0</p>
-            </div>
-            <div id="quizReview" class="hidden mt-6 bg-gray-800 p-6 rounded-lg">
-                <h2 class="text-xl font-bold mb-3 text-yellow-400">Missed This Round</h2>
-                <ul id="quizReviewList" class="space-y-2"></ul>
-            </div>
-        </div>
-
-        <!-- Speed Drill Mode -->
-        <div id="speedMode" class="hidden">
-            <div class="bg-gray-800 p-6 rounded-lg mb-6 text-center">
-                <p class="text-sm text-gray-400 mb-4">Type the definition (or press Enter to skip)</p>
-                <p id="speedAcronym" class="text-5xl font-bold mb-6">BIOS</p>
-                <input id="speedInput" type="text" autocomplete="off" placeholder="Enter definition..." class="w-full px-4 py-3 bg-gray-700 text-white rounded border border-gray-600 focus:border-blue-500 focus:outline-none mb-4">
-                <div id="speedFeedback" class="text-lg font-semibold mb-4 min-h-6"></div>
-            </div>
-            <div class="text-center">
-                <p id="speedScore" class="text-lg font-semibold text-green-400">Correct: 0 | Skipped: 0</p>
-            </div>
-        </div>
-
-        <!-- Missed Terms Mode -->
-        <div id="missedMode" class="hidden">
-            <div class="bg-gray-800 p-6 rounded-lg mb-6">
-                <h2 class="text-2xl font-bold mb-1 text-yellow-400">Missed Terms</h2>
-                <p class="text-sm text-gray-400 mb-4">Saved in this browser until you clear them. Answer a missed term correctly 2 times in a row to retire it.</p>
-                <ul id="missedList" class="space-y-2 mb-4"></ul>
-                <div class="flex gap-3 flex-wrap">
-                    <button id="drillMissedBtn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded font-semibold">Drill Missed Terms</button>
-                    <button id="clearMissedBtn" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded">Clear List</button>
-                </div>
-            </div>
-        </div>
+        <div class="flashcard-face flashcard-back"><div id="flashcardDefinition">Basic Input/Output System</div></div>
+      </div>
     </div>
+    <div class="card-nav">
+      <button id="prevBtn" class="btn">← Previous</button>
+      <span id="cardCounter" class="counter">1 / 1</span>
+      <button id="nextBtn" class="btn">Next →</button>
+      <button id="shuffleBtn" class="btn">🔀 Shuffle</button>
+      <button id="fullDeckBtn" class="btn hidden">Full Deck</button>
+    </div>
+  </div>
 
-    <script>
-        // Acronym database: CompTIA A+ list + merged extra terms
-        const acronyms = [
-            { acronym: "AAA", definition: "Authentication, Authorization, and Accounting" },
-            { acronym: "AAAA", definition: "Authentication, Authorization, Accounting, and Auditing" },
-            { acronym: "ACL", definition: "Access Control List" },
-            { acronym: "ADF", definition: "Automatic Document Feeder" },
-            { acronym: "AES", definition: "Advanced Encryption Standard" },
-            { acronym: "AMD", definition: "Advanced Micro Devices, Inc." },
-            { acronym: "AP", definition: "Access Point" },
-            { acronym: "APFS", definition: "Apple File System" },
-            { acronym: "APIPA", definition: "Automatic Private Internet Protocol Addressing" },
-            { acronym: "ARM", definition: "Advanced RISC [Reduced Instruction Set Computer] Machine" },
-            { acronym: "ATX", definition: "Advanced Technology Extended" },
-            { acronym: "AUP", definition: "Acceptable Use Policy" },
-            { acronym: "BEC", definition: "Business Email Compromise" },
-            { acronym: "BIOS", definition: "Basic Input/Output System" },
-            { acronym: "BNC", definition: "Bayonet Neill-Concelman" },
-            { acronym: "BSOD", definition: "Blue Screen of Death" },
-            { acronym: "BYOD", definition: "Bring Your Own Device" },
-            { acronym: "CAC", definition: "Common Access Card" },
-            { acronym: "CAS", definition: "Column Address Strobe" },
-            { acronym: "CIFS", definition: "Common Internet File System" },
-            { acronym: "CMDB", definition: "Configuration Management Database" },
-            { acronym: "CMOS", definition: "Complementary Metal-Oxide Semiconductor" },
-            { acronym: "CNAME", definition: "Canonical Name" },
-            { acronym: "CPU", definition: "Central Processing Unit" },
-            { acronym: "DB-9", definition: "Serial Communications D-Shell Connector, 9 pins" },
-            { acronym: "DDoS", definition: "Distributed Denial of Service" },
-            { acronym: "DDR", definition: "Double Data Rate" },
-            { acronym: "DHCP", definition: "Dynamic Host Configuration Protocol" },
-            { acronym: "DIMM", definition: "Dual In-line Memory Module" },
-            { acronym: "DKIM", definition: "DomainKeys Identified Mail" },
-            { acronym: "DLP", definition: "Data Loss Prevention" },
-            { acronym: "DMARC", definition: "Domain-based Message Authentication, Reporting, and Conformance" },
-            { acronym: "DNS", definition: "Domain Name System" },
-            { acronym: "DoS", definition: "Denial of Service" },
-            { acronym: "DRM", definition: "Digital Rights Management" },
-            { acronym: "DSL", definition: "Digital Subscriber Line" },
-            { acronym: "DVI", definition: "Digital Visual Interface" },
-            { acronym: "ECC", definition: "Error-correcting Code" },
-            { acronym: "EDR", definition: "Endpoint Detection and Response" },
-            { acronym: "EFS", definition: "Encrypting File System" },
-            { acronym: "eSATA", definition: "External Serial Advanced Technology Attachment" },
-            { acronym: "eSIM", definition: "Embedded Subscriber Identity Module" },
-            { acronym: "EOL", definition: "End-of-life" },
-            { acronym: "ESD", definition: "Electrostatic Discharge" },
-            { acronym: "EULA", definition: "End-user License Agreement" },
-            { acronym: "exFAT", definition: "Extended File Allocation Table" },
-            { acronym: "FaaS", definition: "Function as a Service" },
-            { acronym: "FAT", definition: "File Allocation Table" },
-            { acronym: "FAT32", definition: "32-bit File Allocation Table" },
-            { acronym: "FRT", definition: "Facial Recognition Technology" },
-            { acronym: "FTP", definition: "File Transfer Protocol" },
-            { acronym: "GFS", definition: "Grandfather-Father-Son" },
-            { acronym: "GPS", definition: "Global Positioning System" },
-            { acronym: "GPT", definition: "GUID [Globally Unique Identifier] Partition Table" },
-            { acronym: "GPU", definition: "Graphics Processing Unit" },
-            { acronym: "GUI", definition: "Graphical User Interface" },
-            { acronym: "GUID", definition: "Globally Unique Identifier" },
-            { acronym: "HD", definition: "High Definition" },
-            { acronym: "HDD", definition: "Hard Disk Drive" },
-            { acronym: "HDMI", definition: "High-definition Media Interface" },
-            { acronym: "HSM", definition: "Hardware Security Module" },
-            { acronym: "HTTP", definition: "Hypertext Transfer Protocol" },
-            { acronym: "HTTPS", definition: "Hypertext Transfer Protocol Secure" },
-            { acronym: "IaaS", definition: "Infrastructure as a Service" },
-            { acronym: "IAM", definition: "Identity Access Management" },
-            { acronym: "IMAP", definition: "Internet Mail Access Protocol" },
-            { acronym: "IOPS", definition: "Input/Output Operations Per Second" },
-            { acronym: "IoT", definition: "Internet of Things" },
-            { acronym: "IP", definition: "Internet Protocol" },
-            { acronym: "IPS", definition: "In-plane Switching" },
-            { acronym: "IR", definition: "Infrared" },
-            { acronym: "ISO", definition: "International Organization for Standardization" },
-            { acronym: "ISP", definition: "Internet Service Provider" },
-            { acronym: "ITX", definition: "Information Technology eXtended" },
-            { acronym: "KVM", definition: "Keyboard-Video-Mouse" },
-            { acronym: "LAN", definition: "Local Area Network" },
-            { acronym: "LC", definition: "Lucent Connector" },
-            { acronym: "LCD", definition: "Liquid Crystal Display" },
-            { acronym: "LDAP", definition: "Lightweight Directory Access Protocol" },
-            { acronym: "LED", definition: "Light-emitting Diode" },
-            { acronym: "LTE", definition: "Long-Term Evolution" },
-            { acronym: "MAC", definition: "Media Access Control" },
-            { acronym: "MAN", definition: "Metropolitan Area Network" },
-            { acronym: "MBR", definition: "Master Boot Record" },
-            { acronym: "MDM", definition: "Mobile Device Management" },
-            { acronym: "MDR", definition: "Managed Detection and Response" },
-            { acronym: "MFA", definition: "Multifactor Authentication" },
-            { acronym: "MFP", definition: "Multifunction Printer" },
-            { acronym: "MMC", definition: "Microsoft Management Console" },
-            { acronym: "MNDA", definition: "Mutual Non-Disclosure Agreement" },
-            { acronym: "mSATA", definition: "Mini-serial Advanced Technology Attachment" },
-            { acronym: "MSDS", definition: "Material Safety Data Sheet" },
-            { acronym: "MX", definition: "Mail Exchange" },
-            { acronym: "NAC", definition: "Network Access Control" },
-            { acronym: "NAS", definition: "Network-Attached Storage" },
-            { acronym: "NAT", definition: "Network Address Translation" },
-            { acronym: "NDA", definition: "Non-Disclosure Agreement" },
-            { acronym: "NetBIOS", definition: "Network Basic Input/Output System" },
-            { acronym: "NFC", definition: "Near-field Communication" },
-            { acronym: "NIC", definition: "Network Interface Card" },
-            { acronym: "NTFS", definition: "New Technology File System" },
-            { acronym: "NTP", definition: "Network Time Protocol" },
-            { acronym: "NVMe", definition: "Non-volatile Memory Express" },
-            { acronym: "OEM", definition: "Original Equipment Manufacturer" },
-            { acronym: "OLED", definition: "Organic Light-emitting Diode" },
-            { acronym: "ONT", definition: "Optical Network Terminal" },
-            { acronym: "OS", definition: "Operating System" },
-            { acronym: "OTP", definition: "One-time Password/Passcode" },
-            { acronym: "PaaS", definition: "Platform as a Service" },
-            { acronym: "PAM", definition: "Privileged Access Management" },
-            { acronym: "PAN", definition: "Personal Area Network" },
-            { acronym: "PC", definition: "Personal Computer" },
-            { acronym: "PCI", definition: "Peripheral Component Interconnect" },
-            { acronym: "PCIe", definition: "Peripheral Component Interconnect Express" },
-            { acronym: "PCL", definition: "Printer Command Language" },
-            { acronym: "PII", definition: "Personally Identifiable Information" },
-            { acronym: "PIN", definition: "Personal Identification Number" },
-            { acronym: "PIV", definition: "Personal Identity Verification" },
-            { acronym: "PoE", definition: "Power over Ethernet" },
-            { acronym: "POP", definition: "Post Office Protocol" },
-            { acronym: "POST", definition: "Power-on Self-test" },
-            { acronym: "PSU", definition: "Power Supply Unit" },
-            { acronym: "PUP", definition: "Potentially Unwanted Program" },
-            { acronym: "PXE", definition: "Preboot Execution Environment" },
-            { acronym: "QoS", definition: "Quality of Service" },
-            { acronym: "RADIUS", definition: "Remote Authentication Dial-in User Server" },
-            { acronym: "RAID", definition: "Redundant Array of Independent Disks" },
-            { acronym: "RAM", definition: "Random-access Memory" },
-            { acronym: "RDP", definition: "Remote Desktop Protocol" },
-            { acronym: "ReFS", definition: "Resilient File System" },
-            { acronym: "RFID", definition: "Radio-frequency Identification" },
-            { acronym: "RGB", definition: "Red, Green, and Blue" },
-            { acronym: "RISC", definition: "Reduced Instruction Set Computer" },
-            { acronym: "RJ11", definition: "Registered Jack Function 11" },
-            { acronym: "RJ45", definition: "Registered Jack Function 45" },
-            { acronym: "RMM", definition: "Remote Monitoring and Management" },
-            { acronym: "RPM", definition: "Revolutions Per Minute" },
-            { acronym: "RSR", definition: "Rapid Security Response" },
-            { acronym: "SaaS", definition: "Software as a Service" },
-            { acronym: "SAML", definition: "Security Assertions Markup Language" },
-            { acronym: "SAN", definition: "Storage Area Network" },
-            { acronym: "SAS", definition: "Serial Attached SCSI [Small Computer System Interface]" },
-            { acronym: "SATA", definition: "Serial Advanced Technology Attachment" },
-            { acronym: "SC", definition: "Subscriber Connector" },
-            { acronym: "SCADA", definition: "Supervisory Control and Data Acquisition" },
-            { acronym: "SCSI", definition: "Small Computer System Interface" },
-            { acronym: "SD", definition: "Secure Digital" },
-            { acronym: "SDS", definition: "Safety Data Sheet" },
-            { acronym: "SFTP", definition: "SSH File Transfer Protocol" },
-            { acronym: "SIM", definition: "Subscriber Identity Module" },
-            { acronym: "SLA", definition: "Service-level Agreement" },
-            { acronym: "S.M.A.R.T", definition: "Self-monitoring Analysis and Reporting Technology" },
-            { acronym: "SMB", definition: "Server Message Block" },
-            { acronym: "SMS", definition: "Short Message Service" },
-            { acronym: "SMTP", definition: "Simple Mail Transfer Protocol" },
-            { acronym: "SNMP", definition: "Simple Network Management Protocol" },
-            { acronym: "SODIMM", definition: "Small Outline Dual In-line Memory Module" },
-            { acronym: "SOHO", definition: "Small Office/Home Office" },
-            { acronym: "SOP", definition: "Standard Operating Procedure" },
-            { acronym: "SPF", definition: "Sender Policy Framework" },
-            { acronym: "SPICE", definition: "Simple Protocol for Independent Computing Environments" },
-            { acronym: "SQL", definition: "Structured Query Language" },
-            { acronym: "SSD", definition: "Solid-state Drive" },
-            { acronym: "SSH", definition: "Secure Shell" },
-            { acronym: "SSID", definition: "Service Set Identifier" },
-            { acronym: "SSO", definition: "Single Sign-on" },
-            { acronym: "ST", definition: "Straight Tip" },
-            { acronym: "TACACS", definition: "Terminal Access Controller Access-control System" },
-            { acronym: "TCP", definition: "Transmission Control Protocol" },
-            { acronym: "TKIP", definition: "Temporal Key Integrity Protocol" },
-            { acronym: "TN", definition: "Twisted Nematic" },
-            { acronym: "TOTP", definition: "Time-based One-time Password" },
-            { acronym: "TPM", definition: "Trusted Platform Module" },
-            { acronym: "TXT", definition: "Text" },
-            { acronym: "UAC", definition: "User Account Control" },
-            { acronym: "UDP", definition: "User Datagram Protocol" },
-            { acronym: "UEFI", definition: "Unified Extensible Firmware Interface" },
-            { acronym: "UPnP", definition: "Universal Plug and Play" },
-            { acronym: "UPS", definition: "Uninterruptible Power Supply" },
-            { acronym: "USB", definition: "Universal Serial Bus" },
-            { acronym: "USB-C", definition: "Universal Serial Bus Type-C" },
-            { acronym: "UTM", definition: "Unified Threat Management" },
-            { acronym: "VA", definition: "Vertical Alignment" },
-            { acronym: "VDI", definition: "Virtual Desktop Infrastructure" },
-            { acronym: "VGA", definition: "Video Graphics Array" },
-            { acronym: "VLAN", definition: "Virtual LAN [Local Area Network]" },
-            { acronym: "VM", definition: "Virtual Machine" },
-            { acronym: "VNC", definition: "Virtual Network Computer" },
-            { acronym: "VoIP", definition: "Voice over Internet Protocol" },
-            { acronym: "VPN", definition: "Virtual Private Network" },
-            { acronym: "VRAM", definition: "Video Random-access Memory" },
-            { acronym: "WAN", definition: "Wide Area Network" },
-            { acronym: "WAP", definition: "Wireless Access Point" },
-            { acronym: "WEP", definition: "Wired Equivalent Privacy" },
-            { acronym: "WinRM", definition: "Windows Remote Management" },
-            { acronym: "WISP", definition: "Wireless Internet Service Provider" },
-            { acronym: "WLAN", definition: "Wireless LAN [Local Area Network]" },
-            { acronym: "WPA", definition: "Wi-Fi Protected Access" },
-            { acronym: "WWAN", definition: "Wireless Wide Area Network" },
-            { acronym: "XaaS", definition: "Anything as a Service" },
-            { acronym: "XDR", definition: "Extended Detection and Response" },
-            { acronym: "XFS", definition: "Extended File System" },
-            { acronym: "XSS", definition: "Cross-site Scripting" }
-        ];
+  <!-- Quiz -->
+  <div id="quizMode" class="hidden">
+    <div class="panel">
+      <div class="quiz-head">
+        <span>Question <span id="quizCounter">1</span> of <span id="quizTotal">10</span></span>
+        <label>Length:
+          <select id="quizLength">
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="all">All</option>
+          </select>
+        </label>
+      </div>
+      <p id="quizQuestion" class="prompt">What does BIOS stand for?</p>
+      <div id="quizOptions" class="quiz-options"></div>
+    </div>
+    <p id="quizScore" class="score">Score: 0/0</p>
+    <div id="quizReview" class="panel hidden">
+      <h2>Missed This Round</h2>
+      <ul id="quizReviewList" class="term-list"></ul>
+    </div>
+  </div>
 
-        const $ = (id) => document.getElementById(id);
-        const STORE_KEY = 'aplusMissedTerms';
-        let deck = acronyms.slice();
-        let currentIndex = 0;
-        let quizScore = 0, quizCount = 0, quizTotal = 10, quizMissed = [];
-        let speedCorrect = 0, speedSkipped = 0, speedLocked = false;
+  <!-- Speed Drill -->
+  <div id="speedMode" class="hidden">
+    <div class="panel speed">
+      <p class="hint">Type the definition (or press Enter to skip)</p>
+      <p id="speedAcronym" class="acr">BIOS</p>
+      <input id="speedInput" type="text" autocomplete="off" placeholder="Enter definition...">
+      <div id="speedFeedback" class="feedback"></div>
+    </div>
+    <p id="speedScore" class="score">Correct: 0 | Skipped: 0</p>
+  </div>
 
-        $('termTotal').textContent = acronyms.length;
+  <!-- Missed Terms -->
+  <div id="missedMode" class="hidden">
+    <div class="panel">
+      <h2>Missed Terms</h2>
+      <p class="hint">Saved in this browser until you clear them. Answer a missed term correctly 2 times in a row to retire it.</p>
+      <ul id="missedList" class="term-list"></ul>
+      <div class="row">
+        <button id="drillMissedBtn" class="btn primary">Drill Missed Terms</button>
+        <button id="clearMissedBtn" class="btn">Clear List</button>
+      </div>
+    </div>
+  </div>
 
-        // ---- Missed terms store: { ACRONYM: streak } (streak of 2 retires a term) ----
-        function loadMissed() {
-            try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
-        }
-        function saveMissed(m) {
-            try { localStorage.setItem(STORE_KEY, JSON.stringify(m)); } catch (e) { /* storage blocked */ }
-            $('missedCount').textContent = Object.keys(m).length;
-        }
-        function recordMiss(term) {
-            const m = loadMissed();
-            m[term.acronym] = 0;
-            saveMissed(m);
-        }
-        function recordHit(term) {
-            const m = loadMissed();
-            if (term.acronym in m) {
-                m[term.acronym] += 1;
-                if (m[term.acronym] >= 2) delete m[term.acronym];
-                saveMissed(m);
-            }
-        }
-        function missedTerms() {
-            const m = loadMissed();
-            return acronyms.filter(t => t.acronym in m);
-        }
+  <div class="footer">Per Scholas · CompTIA A+ Acronym Drill</div>
+</div>
 
-        function shuffle(arr) {
-            const a = arr.slice();
-            for (let i = a.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [a[i], a[j]] = [a[j], a[i]];
-            }
-            return a;
-        }
+<script>
+const acronyms = [
+  { acronym: "AAA", definition: "Authentication, Authorization, and Accounting" },
+  { acronym: "AAAA", definition: "Authentication, Authorization, Accounting, and Auditing" },
+  { acronym: "ACL", definition: "Access Control List" },
+  { acronym: "ADF", definition: "Automatic Document Feeder" },
+  { acronym: "AES", definition: "Advanced Encryption Standard" },
+  { acronym: "AMD", definition: "Advanced Micro Devices, Inc." },
+  { acronym: "AP", definition: "Access Point" },
+  { acronym: "APFS", definition: "Apple File System" },
+  { acronym: "APIPA", definition: "Automatic Private Internet Protocol Addressing" },
+  { acronym: "ARM", definition: "Advanced RISC [Reduced Instruction Set Computer] Machine" },
+  { acronym: "ATX", definition: "Advanced Technology Extended" },
+  { acronym: "AUP", definition: "Acceptable Use Policy" },
+  { acronym: "BEC", definition: "Business Email Compromise" },
+  { acronym: "BIOS", definition: "Basic Input/Output System" },
+  { acronym: "BNC", definition: "Bayonet Neill-Concelman" },
+  { acronym: "BSOD", definition: "Blue Screen of Death" },
+  { acronym: "BYOD", definition: "Bring Your Own Device" },
+  { acronym: "CAC", definition: "Common Access Card" },
+  { acronym: "CAS", definition: "Column Address Strobe" },
+  { acronym: "CIFS", definition: "Common Internet File System" },
+  { acronym: "CMDB", definition: "Configuration Management Database" },
+  { acronym: "CMOS", definition: "Complementary Metal-Oxide Semiconductor" },
+  { acronym: "CNAME", definition: "Canonical Name" },
+  { acronym: "CPU", definition: "Central Processing Unit" },
+  { acronym: "DB-9", definition: "Serial Communications D-Shell Connector, 9 pins" },
+  { acronym: "DDoS", definition: "Distributed Denial of Service" },
+  { acronym: "DDR", definition: "Double Data Rate" },
+  { acronym: "DHCP", definition: "Dynamic Host Configuration Protocol" },
+  { acronym: "DIMM", definition: "Dual In-line Memory Module" },
+  { acronym: "DKIM", definition: "DomainKeys Identified Mail" },
+  { acronym: "DLP", definition: "Data Loss Prevention" },
+  { acronym: "DMARC", definition: "Domain-based Message Authentication, Reporting, and Conformance" },
+  { acronym: "DNS", definition: "Domain Name System" },
+  { acronym: "DoS", definition: "Denial of Service" },
+  { acronym: "DRM", definition: "Digital Rights Management" },
+  { acronym: "DSL", definition: "Digital Subscriber Line" },
+  { acronym: "DVI", definition: "Digital Visual Interface" },
+  { acronym: "ECC", definition: "Error-correcting Code" },
+  { acronym: "EDR", definition: "Endpoint Detection and Response" },
+  { acronym: "EFS", definition: "Encrypting File System" },
+  { acronym: "eSATA", definition: "External Serial Advanced Technology Attachment" },
+  { acronym: "eSIM", definition: "Embedded Subscriber Identity Module" },
+  { acronym: "EOL", definition: "End-of-life" },
+  { acronym: "ESD", definition: "Electrostatic Discharge" },
+  { acronym: "EULA", definition: "End-user License Agreement" },
+  { acronym: "exFAT", definition: "Extended File Allocation Table" },
+  { acronym: "FaaS", definition: "Function as a Service" },
+  { acronym: "FAT", definition: "File Allocation Table" },
+  { acronym: "FAT32", definition: "32-bit File Allocation Table" },
+  { acronym: "FRT", definition: "Facial Recognition Technology" },
+  { acronym: "FTP", definition: "File Transfer Protocol" },
+  { acronym: "GFS", definition: "Grandfather-Father-Son" },
+  { acronym: "GPS", definition: "Global Positioning System" },
+  { acronym: "GPT", definition: "GUID [Globally Unique Identifier] Partition Table" },
+  { acronym: "GPU", definition: "Graphics Processing Unit" },
+  { acronym: "GUI", definition: "Graphical User Interface" },
+  { acronym: "GUID", definition: "Globally Unique Identifier" },
+  { acronym: "HD", definition: "High Definition" },
+  { acronym: "HDD", definition: "Hard Disk Drive" },
+  { acronym: "HDMI", definition: "High-definition Media Interface" },
+  { acronym: "HSM", definition: "Hardware Security Module" },
+  { acronym: "HTTP", definition: "Hypertext Transfer Protocol" },
+  { acronym: "HTTPS", definition: "Hypertext Transfer Protocol Secure" },
+  { acronym: "IaaS", definition: "Infrastructure as a Service" },
+  { acronym: "IAM", definition: "Identity Access Management" },
+  { acronym: "IMAP", definition: "Internet Mail Access Protocol" },
+  { acronym: "IOPS", definition: "Input/Output Operations Per Second" },
+  { acronym: "IoT", definition: "Internet of Things" },
+  { acronym: "IP", definition: "Internet Protocol" },
+  { acronym: "IPS", definition: "In-plane Switching" },
+  { acronym: "IR", definition: "Infrared" },
+  { acronym: "ISO", definition: "International Organization for Standardization" },
+  { acronym: "ISP", definition: "Internet Service Provider" },
+  { acronym: "ITX", definition: "Information Technology eXtended" },
+  { acronym: "KVM", definition: "Keyboard-Video-Mouse" },
+  { acronym: "LAN", definition: "Local Area Network" },
+  { acronym: "LC", definition: "Lucent Connector" },
+  { acronym: "LCD", definition: "Liquid Crystal Display" },
+  { acronym: "LDAP", definition: "Lightweight Directory Access Protocol" },
+  { acronym: "LED", definition: "Light-emitting Diode" },
+  { acronym: "LTE", definition: "Long-Term Evolution" },
+  { acronym: "MAC", definition: "Media Access Control" },
+  { acronym: "MAN", definition: "Metropolitan Area Network" },
+  { acronym: "MBR", definition: "Master Boot Record" },
+  { acronym: "MDM", definition: "Mobile Device Management" },
+  { acronym: "MDR", definition: "Managed Detection and Response" },
+  { acronym: "MFA", definition: "Multifactor Authentication" },
+  { acronym: "MFP", definition: "Multifunction Printer" },
+  { acronym: "MMC", definition: "Microsoft Management Console" },
+  { acronym: "MNDA", definition: "Mutual Non-Disclosure Agreement" },
+  { acronym: "mSATA", definition: "Mini-serial Advanced Technology Attachment" },
+  { acronym: "MSDS", definition: "Material Safety Data Sheet" },
+  { acronym: "MX", definition: "Mail Exchange" },
+  { acronym: "NAC", definition: "Network Access Control" },
+  { acronym: "NAS", definition: "Network-Attached Storage" },
+  { acronym: "NAT", definition: "Network Address Translation" },
+  { acronym: "NDA", definition: "Non-Disclosure Agreement" },
+  { acronym: "NetBIOS", definition: "Network Basic Input/Output System" },
+  { acronym: "NFC", definition: "Near-field Communication" },
+  { acronym: "NIC", definition: "Network Interface Card" },
+  { acronym: "NTFS", definition: "New Technology File System" },
+  { acronym: "NTP", definition: "Network Time Protocol" },
+  { acronym: "NVMe", definition: "Non-volatile Memory Express" },
+  { acronym: "OEM", definition: "Original Equipment Manufacturer" },
+  { acronym: "OLED", definition: "Organic Light-emitting Diode" },
+  { acronym: "ONT", definition: "Optical Network Terminal" },
+  { acronym: "OS", definition: "Operating System" },
+  { acronym: "OTP", definition: "One-time Password/Passcode" },
+  { acronym: "PaaS", definition: "Platform as a Service" },
+  { acronym: "PAM", definition: "Privileged Access Management" },
+  { acronym: "PAN", definition: "Personal Area Network" },
+  { acronym: "PC", definition: "Personal Computer" },
+  { acronym: "PCI", definition: "Peripheral Component Interconnect" },
+  { acronym: "PCIe", definition: "Peripheral Component Interconnect Express" },
+  { acronym: "PCL", definition: "Printer Command Language" },
+  { acronym: "PII", definition: "Personally Identifiable Information" },
+  { acronym: "PIN", definition: "Personal Identification Number" },
+  { acronym: "PIV", definition: "Personal Identity Verification" },
+  { acronym: "PoE", definition: "Power over Ethernet" },
+  { acronym: "POP", definition: "Post Office Protocol" },
+  { acronym: "POST", definition: "Power-on Self-test" },
+  { acronym: "PSU", definition: "Power Supply Unit" },
+  { acronym: "PUP", definition: "Potentially Unwanted Program" },
+  { acronym: "PXE", definition: "Preboot Execution Environment" },
+  { acronym: "QoS", definition: "Quality of Service" },
+  { acronym: "RADIUS", definition: "Remote Authentication Dial-in User Server" },
+  { acronym: "RAID", definition: "Redundant Array of Independent Disks" },
+  { acronym: "RAM", definition: "Random-access Memory" },
+  { acronym: "RDP", definition: "Remote Desktop Protocol" },
+  { acronym: "ReFS", definition: "Resilient File System" },
+  { acronym: "RFID", definition: "Radio-frequency Identification" },
+  { acronym: "RGB", definition: "Red, Green, and Blue" },
+  { acronym: "RISC", definition: "Reduced Instruction Set Computer" },
+  { acronym: "RJ11", definition: "Registered Jack Function 11" },
+  { acronym: "RJ45", definition: "Registered Jack Function 45" },
+  { acronym: "RMM", definition: "Remote Monitoring and Management" },
+  { acronym: "RPM", definition: "Revolutions Per Minute" },
+  { acronym: "RSR", definition: "Rapid Security Response" },
+  { acronym: "SaaS", definition: "Software as a Service" },
+  { acronym: "SAML", definition: "Security Assertions Markup Language" },
+  { acronym: "SAN", definition: "Storage Area Network" },
+  { acronym: "SAS", definition: "Serial Attached SCSI [Small Computer System Interface]" },
+  { acronym: "SATA", definition: "Serial Advanced Technology Attachment" },
+  { acronym: "SC", definition: "Subscriber Connector" },
+  { acronym: "SCADA", definition: "Supervisory Control and Data Acquisition" },
+  { acronym: "SCSI", definition: "Small Computer System Interface" },
+  { acronym: "SD", definition: "Secure Digital" },
+  { acronym: "SDS", definition: "Safety Data Sheet" },
+  { acronym: "SFTP", definition: "SSH File Transfer Protocol" },
+  { acronym: "SIM", definition: "Subscriber Identity Module" },
+  { acronym: "SLA", definition: "Service-level Agreement" },
+  { acronym: "S.M.A.R.T", definition: "Self-monitoring Analysis and Reporting Technology" },
+  { acronym: "SMB", definition: "Server Message Block" },
+  { acronym: "SMS", definition: "Short Message Service" },
+  { acronym: "SMTP", definition: "Simple Mail Transfer Protocol" },
+  { acronym: "SNMP", definition: "Simple Network Management Protocol" },
+  { acronym: "SODIMM", definition: "Small Outline Dual In-line Memory Module" },
+  { acronym: "SOHO", definition: "Small Office/Home Office" },
+  { acronym: "SOP", definition: "Standard Operating Procedure" },
+  { acronym: "SPF", definition: "Sender Policy Framework" },
+  { acronym: "SPICE", definition: "Simple Protocol for Independent Computing Environments" },
+  { acronym: "SQL", definition: "Structured Query Language" },
+  { acronym: "SSD", definition: "Solid-state Drive" },
+  { acronym: "SSH", definition: "Secure Shell" },
+  { acronym: "SSID", definition: "Service Set Identifier" },
+  { acronym: "SSO", definition: "Single Sign-on" },
+  { acronym: "ST", definition: "Straight Tip" },
+  { acronym: "TACACS", definition: "Terminal Access Controller Access-control System" },
+  { acronym: "TCP", definition: "Transmission Control Protocol" },
+  { acronym: "TKIP", definition: "Temporal Key Integrity Protocol" },
+  { acronym: "TN", definition: "Twisted Nematic" },
+  { acronym: "TOTP", definition: "Time-based One-time Password" },
+  { acronym: "TPM", definition: "Trusted Platform Module" },
+  { acronym: "TXT", definition: "Text" },
+  { acronym: "UAC", definition: "User Account Control" },
+  { acronym: "UDP", definition: "User Datagram Protocol" },
+  { acronym: "UEFI", definition: "Unified Extensible Firmware Interface" },
+  { acronym: "UPnP", definition: "Universal Plug and Play" },
+  { acronym: "UPS", definition: "Uninterruptible Power Supply" },
+  { acronym: "USB", definition: "Universal Serial Bus" },
+  { acronym: "USB-C", definition: "Universal Serial Bus Type-C" },
+  { acronym: "UTM", definition: "Unified Threat Management" },
+  { acronym: "VA", definition: "Vertical Alignment" },
+  { acronym: "VDI", definition: "Virtual Desktop Infrastructure" },
+  { acronym: "VGA", definition: "Video Graphics Array" },
+  { acronym: "VLAN", definition: "Virtual LAN [Local Area Network]" },
+  { acronym: "VM", definition: "Virtual Machine" },
+  { acronym: "VNC", definition: "Virtual Network Computer" },
+  { acronym: "VoIP", definition: "Voice over Internet Protocol" },
+  { acronym: "VPN", definition: "Virtual Private Network" },
+  { acronym: "VRAM", definition: "Video Random-access Memory" },
+  { acronym: "WAN", definition: "Wide Area Network" },
+  { acronym: "WAP", definition: "Wireless Access Point" },
+  { acronym: "WEP", definition: "Wired Equivalent Privacy" },
+  { acronym: "WinRM", definition: "Windows Remote Management" },
+  { acronym: "WISP", definition: "Wireless Internet Service Provider" },
+  { acronym: "WLAN", definition: "Wireless LAN [Local Area Network]" },
+  { acronym: "WPA", definition: "Wi-Fi Protected Access" },
+  { acronym: "WWAN", definition: "Wireless Wide Area Network" },
+  { acronym: "XaaS", definition: "Anything as a Service" },
+  { acronym: "XDR", definition: "Extended Detection and Response" },
+  { acronym: "XFS", definition: "Extended File System" },
+  { acronym: "XSS", definition: "Cross-site Scripting" }
+];
 
-        // Normalize for forgiving speed-drill matching: drop [bracketed notes], case, punctuation
-        function norm(s) {
-            return s.toLowerCase().replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
-        }
+const $ = id => document.getElementById(id);
+const STORE_KEY = 'aplusMissedTerms';
+const MODES = ['flashcard', 'quiz', 'speed', 'missed'];
+let deck = acronyms.slice();
+let currentIndex = 0;
+let quizScore = 0, quizCount = 0, quizTotal = 10, quizMissed = [];
+let speedCorrect = 0, speedSkipped = 0, speedLocked = false;
+let quizQueue = [];
+let speedTerm = null;
+let quizTimer = null, speedTimer = null;
 
-        $('flashcardBtn').addEventListener('click', () => switchMode('flashcard'));
-        $('quizBtn').addEventListener('click', () => switchMode('quiz'));
-        $('speedBtn').addEventListener('click', () => switchMode('speed'));
-        $('missedBtn').addEventListener('click', () => switchMode('missed'));
+$('termTotal').textContent = acronyms.length;
 
-        function switchMode(mode) {
-            currentIndex = 0;
-            quizScore = 0; quizCount = 0; quizMissed = [];
-            speedCorrect = 0; speedSkipped = 0; speedLocked = false;
+// ---- Missed terms store: { ACRONYM: streak } (streak of 2 retires a term) ----
+function loadMissed() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
+}
+function saveMissed(m) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(m)); } catch (e) { /* storage blocked */ }
+  $('missedCount').textContent = Object.keys(m).length;
+}
+function recordMiss(term) {
+  const m = loadMissed();
+  m[term.acronym] = 0;
+  saveMissed(m);
+}
+function recordHit(term) {
+  const m = loadMissed();
+  if (term.acronym in m) {
+    m[term.acronym] += 1;
+    if (m[term.acronym] >= 2) delete m[term.acronym];
+    saveMissed(m);
+  }
+}
+function missedTerms() {
+  const m = loadMissed();
+  return acronyms.filter(t => t.acronym in m);
+}
 
-            ['flashcardMode', 'quizMode', 'speedMode', 'missedMode'].forEach(id => $(id).classList.add('hidden'));
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+// Forgiving speed-drill matching: drop [bracketed notes], case, punctuation
+function norm(s) {
+  return s.toLowerCase().replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function clearTimers() {
+  clearTimeout(quizTimer); quizTimer = null;
+  clearTimeout(speedTimer); speedTimer = null;
+}
+function termRow(t) {
+  const li = document.createElement('li');
+  const a = document.createElement('span');
+  a.className = 'a';
+  a.textContent = t.acronym;
+  const d = document.createElement('span');
+  d.textContent = ' \u2014 ' + t.definition;
+  li.append(a, d);
+  return li;
+}
 
-            if (mode === 'flashcard') {
-                deck = acronyms.slice();
-                $('deckLabel').textContent = '';
-                $('fullDeckBtn').classList.add('hidden');
-                $('flashcardMode').classList.remove('hidden');
-                $('flashcard').classList.remove('flipped');
-                updateFlashcard();
-            } else if (mode === 'quiz') {
-                $('quizMode').classList.remove('hidden');
-                $('quizReview').classList.add('hidden');
-                const v = $('quizLength').value;
-                quizTotal = v === 'all' ? acronyms.length : parseInt(v, 10);
-                $('quizTotal').textContent = quizTotal;
-                $('quizScore').textContent = 'Score: 0/0';
-                generateQuizQuestion();
-            } else if (mode === 'speed') {
-                $('speedMode').classList.remove('hidden');
-                $('speedScore').textContent = 'Correct: 0 | Skipped: 0';
-                updateSpeedDrill();
-            } else if (mode === 'missed') {
-                $('missedMode').classList.remove('hidden');
-                renderMissedList();
-            }
-        }
+// ---- Modes ----
+$('flashcardBtn').addEventListener('click', () => switchMode('flashcard'));
+$('quizBtn').addEventListener('click', () => switchMode('quiz'));
+$('speedBtn').addEventListener('click', () => switchMode('speed'));
+$('missedBtn').addEventListener('click', () => switchMode('missed'));
 
-        // ---- Missed Terms view ----
-        function renderMissedList() {
-            const list = $('missedList');
-            list.innerHTML = '';
-            const items = missedTerms();
-            if (items.length === 0) {
-                const li = document.createElement('li');
-                li.className = 'text-gray-400';
-                li.textContent = 'Nothing missed yet. Run a quiz or speed drill and misses will land here.';
-                list.appendChild(li);
-            } else {
-                items.forEach(t => {
-                    const li = document.createElement('li');
-                    li.className = 'bg-gray-700 rounded px-4 py-2';
-                    const a = document.createElement('span');
-                    a.className = 'font-bold text-yellow-300';
-                    a.textContent = t.acronym;
-                    const d = document.createElement('span');
-                    d.textContent = ' \u2014 ' + t.definition;
-                    li.appendChild(a); li.appendChild(d);
-                    list.appendChild(li);
-                });
-            }
-            $('drillMissedBtn').disabled = items.length === 0;
-            $('drillMissedBtn').classList.toggle('opacity-50', items.length === 0);
-        }
-        $('drillMissedBtn').addEventListener('click', () => {
-            const items = missedTerms();
-            if (!items.length) return;
-            ['quizMode', 'speedMode', 'missedMode'].forEach(id => $(id).classList.add('hidden'));
-            $('flashcardMode').classList.remove('hidden');
-            deck = shuffle(items);
-            currentIndex = 0;
-            $('deckLabel').textContent = 'Drilling missed terms only';
-            $('fullDeckBtn').classList.remove('hidden');
-            $('flashcard').classList.remove('flipped');
-            updateFlashcard();
-        });
-        $('clearMissedBtn').addEventListener('click', () => {
-            if (confirm('Clear your entire missed-terms list?')) {
-                saveMissed({});
-                renderMissedList();
-            }
-        });
-        $('fullDeckBtn').addEventListener('click', () => switchMode('flashcard'));
+function showOnly(mode) {
+  clearTimers();
+  MODES.forEach(m => {
+    $(m + 'Mode').classList.toggle('hidden', m !== mode);
+    $(m + 'Btn').classList.toggle('active', m === mode);
+  });
+}
 
-        // ---- Flashcard ----
-        $('flashcard').addEventListener('click', function () { this.classList.toggle('flipped'); });
-        $('nextBtn').addEventListener('click', () => {
-            currentIndex = (currentIndex + 1) % deck.length;
-            $('flashcard').classList.remove('flipped');
-            updateFlashcard();
-        });
-        $('prevBtn').addEventListener('click', () => {
-            currentIndex = (currentIndex - 1 + deck.length) % deck.length;
-            $('flashcard').classList.remove('flipped');
-            updateFlashcard();
-        });
-        $('shuffleBtn').addEventListener('click', () => {
-            deck = shuffle(deck);
-            currentIndex = 0;
-            $('flashcard').classList.remove('flipped');
-            updateFlashcard();
-        });
-        function updateFlashcard() {
-            const term = deck[currentIndex];
-            $('flashcardAcronym').textContent = term.acronym;
-            $('flashcardDefinition').textContent = term.definition;
-            $('cardCounter').textContent = `${currentIndex + 1} / ${deck.length}`;
-        }
+function switchMode(mode) {
+  currentIndex = 0;
+  quizScore = 0; quizCount = 0; quizMissed = [];
+  speedCorrect = 0; speedSkipped = 0; speedLocked = false;
+  showOnly(mode);
 
-        // ---- Quiz ----
-        let quizQueue = [];
-        $('quizLength').addEventListener('change', () => { quizQueue = []; switchMode('quiz'); });
+  if (mode === 'flashcard') {
+    deck = acronyms.slice();
+    $('deckLabel').textContent = '';
+    $('fullDeckBtn').classList.add('hidden');
+    $('flashcard').classList.remove('flipped');
+    updateFlashcard();
+  } else if (mode === 'quiz') {
+    $('quizReview').classList.add('hidden');
+    const v = $('quizLength').value;
+    quizTotal = v === 'all' ? acronyms.length : parseInt(v, 10);
+    $('quizTotal').textContent = quizTotal;
+    $('quizScore').textContent = 'Score: 0/0';
+    generateQuizQuestion();
+  } else if (mode === 'speed') {
+    $('speedScore').textContent = 'Correct: 0 | Skipped: 0';
+    updateSpeedDrill();
+  } else if (mode === 'missed') {
+    renderMissedList();
+  }
+}
 
-        function generateQuizQuestion() {
-            if (quizCount === 0 && quizQueue.length === 0) quizQueue = shuffle(acronyms);
-            if (quizCount >= quizTotal) { finishQuiz(); return; }
-            if (quizQueue.length === 0) quizQueue = shuffle(acronyms);
-            const correctTerm = quizQueue.pop();
-            const options = [correctTerm];
-            while (options.length < 4) {
-                const r = acronyms[Math.floor(Math.random() * acronyms.length)];
-                if (!options.some(o => o.acronym === r.acronym || o.definition === r.definition)) options.push(r);
-            }
-            const shuffled = shuffle(options);
+// ---- Missed Terms view ----
+function renderMissedList() {
+  const list = $('missedList');
+  list.innerHTML = '';
+  const items = missedTerms();
+  if (items.length === 0) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = 'Nothing missed yet. Run a quiz or speed drill and misses will land here.';
+    list.appendChild(li);
+  } else {
+    items.forEach(t => list.appendChild(termRow(t)));
+  }
+  $('drillMissedBtn').disabled = items.length === 0;
+}
+$('drillMissedBtn').addEventListener('click', () => {
+  const items = missedTerms();
+  if (!items.length) return;
+  showOnly('flashcard');
+  MODES.forEach(m => $(m + 'Btn').classList.remove('active'));
+  deck = shuffle(items);
+  currentIndex = 0;
+  $('deckLabel').textContent = 'Drilling missed terms only';
+  $('fullDeckBtn').classList.remove('hidden');
+  $('flashcard').classList.remove('flipped');
+  updateFlashcard();
+});
+$('clearMissedBtn').addEventListener('click', () => {
+  if (confirm('Clear your entire missed-terms list?')) {
+    saveMissed({});
+    renderMissedList();
+  }
+});
+$('fullDeckBtn').addEventListener('click', () => switchMode('flashcard'));
 
-            $('quizQuestion').textContent = `What does ${correctTerm.acronym} stand for?`;
-            $('quizCounter').textContent = quizCount + 1;
-            $('quizOptions').innerHTML = '';
-            shuffled.forEach((opt, idx) => {
-                const b = document.createElement('button');
-                b.className = 'w-full px-4 py-3 bg-gray-700 hover:bg-gray-600 rounded text-left';
-                b.textContent = `${String.fromCharCode(65 + idx)}) ${opt.definition}`;
-                b.addEventListener('click', () => checkAnswer(opt, correctTerm, b));
-                $('quizOptions').appendChild(b);
-            });
-        }
+// ---- Flashcard ----
+$('flashcard').addEventListener('click', function () { this.classList.toggle('flipped'); });
+$('nextBtn').addEventListener('click', () => {
+  currentIndex = (currentIndex + 1) % deck.length;
+  $('flashcard').classList.remove('flipped');
+  updateFlashcard();
+});
+$('prevBtn').addEventListener('click', () => {
+  currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+  $('flashcard').classList.remove('flipped');
+  updateFlashcard();
+});
+$('shuffleBtn').addEventListener('click', () => {
+  deck = shuffle(deck);
+  currentIndex = 0;
+  $('flashcard').classList.remove('flipped');
+  updateFlashcard();
+});
+function updateFlashcard() {
+  const term = deck[currentIndex];
+  $('flashcardAcronym').textContent = term.acronym;
+  $('flashcardDefinition').textContent = term.definition;
+  $('cardCounter').textContent = `${currentIndex + 1} / ${deck.length}`;
+}
 
-        function checkAnswer(selected, correct, btn) {
-            const buttons = Array.from($('quizOptions').children);
-            buttons.forEach(b => b.disabled = true);
-            const isRight = selected.acronym === correct.acronym;
-            if (isRight) { quizScore++; recordHit(correct); }
-            else { quizMissed.push(correct); recordMiss(correct); }
-            quizCount++;
-            btn.classList.remove('bg-gray-700', 'hover:bg-gray-600');
-            btn.classList.add(isRight ? 'bg-green-700' : 'bg-red-700');
-            if (!isRight) {
-                buttons.forEach(b => {
-                    if (b.textContent.endsWith(correct.definition)) {
-                        b.classList.remove('bg-gray-700', 'hover:bg-gray-600');
-                        b.classList.add('bg-green-700');
-                    }
-                });
-            }
-            $('quizScore').textContent = `Score: ${quizScore}/${quizCount}`;
-            setTimeout(generateQuizQuestion, isRight ? 600 : 1500);
-        }
+// ---- Quiz ----
+$('quizLength').addEventListener('change', () => { quizQueue = []; switchMode('quiz'); });
 
-        function finishQuiz() {
-            $('quizQuestion').textContent = `Quiz Complete! Final Score: ${quizScore}/${quizTotal}`;
-            $('quizOptions').innerHTML = '';
-            const btn = document.createElement('button');
-            btn.className = 'w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded';
-            btn.textContent = 'Restart Quiz';
-            btn.addEventListener('click', () => { quizQueue = []; switchMode('quiz'); });
-            $('quizOptions').appendChild(btn);
+function generateQuizQuestion() {
+  if (quizCount >= quizTotal) { finishQuiz(); return; }
+  if (quizQueue.length === 0) quizQueue = shuffle(acronyms);
+  const correctTerm = quizQueue.pop();
+  const options = [correctTerm];
+  while (options.length < 4) {
+    const r = acronyms[Math.floor(Math.random() * acronyms.length)];
+    if (!options.some(o => o.acronym === r.acronym || o.definition === r.definition)) options.push(r);
+  }
+  const opts = shuffle(options);
+  const correctIndex = opts.indexOf(correctTerm);
 
-            const review = $('quizReview');
-            const list = $('quizReviewList');
-            list.innerHTML = '';
-            if (quizMissed.length === 0) {
-                const li = document.createElement('li');
-                li.className = 'text-green-400';
-                li.textContent = 'Flawless. No misses this round.';
-                list.appendChild(li);
-            } else {
-                quizMissed.forEach(t => {
-                    const li = document.createElement('li');
-                    li.className = 'bg-gray-700 rounded px-4 py-2';
-                    const a = document.createElement('span');
-                    a.className = 'font-bold text-yellow-300';
-                    a.textContent = t.acronym;
-                    const d = document.createElement('span');
-                    d.textContent = ' \u2014 ' + t.definition;
-                    li.appendChild(a); li.appendChild(d);
-                    list.appendChild(li);
-                });
-            }
-            review.classList.remove('hidden');
-        }
+  $('quizQuestion').textContent = `What does ${correctTerm.acronym} stand for?`;
+  $('quizCounter').textContent = quizCount + 1;
+  $('quizOptions').innerHTML = '';
+  opts.forEach((opt, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'quiz-option';
+    b.textContent = `${String.fromCharCode(65 + idx)}) ${opt.definition}`;
+    b.addEventListener('click', () => checkAnswer(idx, correctIndex, correctTerm));
+    $('quizOptions').appendChild(b);
+  });
+}
 
-        // ---- Speed Drill ----
-        $('speedInput').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') checkSpeedAnswer();
-        });
+function checkAnswer(chosen, correctIndex, correctTerm) {
+  const buttons = Array.from($('quizOptions').children);
+  buttons.forEach(b => b.disabled = true);
+  const isRight = chosen === correctIndex;
+  if (isRight) { quizScore++; recordHit(correctTerm); }
+  else { quizMissed.push(correctTerm); recordMiss(correctTerm); }
+  quizCount++;
+  buttons[correctIndex].classList.add('correct');
+  if (!isRight) buttons[chosen].classList.add('incorrect');
+  $('quizScore').textContent = `Score: ${quizScore}/${quizCount}`;
+  clearTimeout(quizTimer);
+  quizTimer = setTimeout(generateQuizQuestion, isRight ? 600 : 1500);
+}
 
-        let speedTerm = null;
-        function updateSpeedDrill() {
-            speedTerm = acronyms[Math.floor(Math.random() * acronyms.length)];
-            $('speedAcronym').textContent = speedTerm.acronym;
-            $('speedInput').value = '';
-            $('speedFeedback').textContent = '';
-            speedLocked = false;
-            $('speedInput').focus();
-        }
+function finishQuiz() {
+  $('quizQuestion').textContent = `Quiz Complete! Final Score: ${quizScore}/${quizTotal}`;
+  $('quizOptions').innerHTML = '';
+  const btn = document.createElement('button');
+  btn.className = 'btn primary';
+  btn.textContent = 'Restart Quiz';
+  btn.addEventListener('click', () => { quizQueue = []; switchMode('quiz'); });
+  $('quizOptions').appendChild(btn);
 
-        function checkSpeedAnswer() {
-            if (speedLocked) return;
-            speedLocked = true;
-            const input = norm($('speedInput').value);
-            const correctRaw = speedTerm.definition;
-            const feedback = $('speedFeedback');
+  const list = $('quizReviewList');
+  list.innerHTML = '';
+  if (quizMissed.length === 0) {
+    const li = document.createElement('li');
+    li.className = 'flawless';
+    li.textContent = 'Flawless. No misses this round.';
+    list.appendChild(li);
+  } else {
+    quizMissed.forEach(t => list.appendChild(termRow(t)));
+  }
+  $('quizReview').classList.remove('hidden');
+}
 
-            if (input === '') {
-                speedSkipped++;
-                recordMiss(speedTerm);
-                feedback.textContent = `Skipped. Answer: ${correctRaw}`;
-                feedback.className = 'text-lg font-semibold mb-4 min-h-6 text-yellow-400';
-            } else if (input === norm(correctRaw)) {
-                speedCorrect++;
-                recordHit(speedTerm);
-                feedback.textContent = 'Correct!';
-                feedback.className = 'text-lg font-semibold mb-4 min-h-6 text-green-400';
-            } else {
-                recordMiss(speedTerm);
-                feedback.textContent = `Incorrect. Answer: ${correctRaw}`;
-                feedback.className = 'text-lg font-semibold mb-4 min-h-6 text-red-400';
-            }
-            $('speedScore').textContent = `Correct: ${speedCorrect} | Skipped: ${speedSkipped}`;
-            setTimeout(updateSpeedDrill, 1800);
-        }
+// ---- Speed Drill ----
+$('speedInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkSpeedAnswer();
+});
 
-        // Initialize
-        saveMissed(loadMissed());
-        switchMode('flashcard');
-    </script>
+function updateSpeedDrill() {
+  speedTerm = acronyms[Math.floor(Math.random() * acronyms.length)];
+  $('speedAcronym').textContent = speedTerm.acronym;
+  $('speedInput').value = '';
+  $('speedFeedback').textContent = '';
+  $('speedFeedback').className = 'feedback';
+  speedLocked = false;
+  $('speedInput').focus();
+}
+
+function checkSpeedAnswer() {
+  if (speedLocked) return;
+  speedLocked = true;
+  const input = norm($('speedInput').value);
+  const correctRaw = speedTerm.definition;
+  const feedback = $('speedFeedback');
+
+  if (input === '') {
+    speedSkipped++;
+    recordMiss(speedTerm);
+    feedback.textContent = `Skipped. Answer: ${correctRaw}`;
+    feedback.className = 'feedback warn';
+  } else if (input === norm(correctRaw)) {
+    speedCorrect++;
+    recordHit(speedTerm);
+    feedback.textContent = 'Correct!';
+    feedback.className = 'feedback good';
+  } else {
+    recordMiss(speedTerm);
+    feedback.textContent = `Incorrect. Answer: ${correctRaw}`;
+    feedback.className = 'feedback bad';
+  }
+  $('speedScore').textContent = `Correct: ${speedCorrect} | Skipped: ${speedSkipped}`;
+  clearTimeout(speedTimer);
+  speedTimer = setTimeout(updateSpeedDrill, 1800);
+}
+
+// Initialize
+saveMissed(loadMissed());
+switchMode('flashcard');
+</script>
 </body>
 </html>
