@@ -6,71 +6,128 @@
 <title>CompTIA A+ Command Line Challenge</title>
 <style>
   :root {
-    --ps-navy: #002855;
-    --ps-gold: #f7dd63;
-    --ps-blue: #0062a3;
-    --ps-light: #f0f4f8;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --accent-blue: #38bdf8;
+    --accent-purple: #a855f7;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --success-green: #22c55e;
+    --error-red: #ef4444;
+    --border-color: rgba(255, 255, 255, 0.1);
     --win-color: #0078d4;
     --mac-color: #555555;
     --linux-color: #e95420;
     --correct: #2e7d32;
     --wrong: #c62828;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; }
   body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: var(--ps-navy);
-    color: #fff;
-    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
     padding: 20px;
-  }
-  header {
-    text-align: center;
-    padding: 20px 10px 10px;
-  }
-  header h1 {
-    font-size: 1.8rem;
-    color: var(--ps-gold);
-    letter-spacing: 1px;
-  }
-  header p {
-    color: #ccc;
-    font-size: 0.9rem;
-    margin-top: 6px;
-  }
-  .badge {
-    display: inline-block;
-    background: var(--ps-gold);
-    color: var(--ps-navy);
-    font-weight: bold;
-    font-size: 0.75rem;
-    padding: 3px 10px;
-    border-radius: 12px;
-    margin: 4px 3px;
-  }
-
-  /* ── MODE SELECTOR ── */
-  .mode-bar {
+    min-height: 100vh;
     display: flex;
     justify-content: center;
-    gap: 12px;
+    align-items: flex-start;
+  }
+  .aplus-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 2.5rem;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  /* ── HEADER NAV ── */
+  .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    margin: 18px 0 10px;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+  }
+  .back-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+  }
+  .badge {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    background-color: rgba(56, 189, 248, 0.1);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  h1 {
+    font-size: 2rem;
+    margin: 0 0 10px 0;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  p.subtitle {
+    color: var(--text-muted);
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 1rem;
+  }
+
+  /* ── MODE SELECTOR (tabs) ── */
+  .mode-bar {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
   }
   .mode-btn {
-    padding: 10px 22px;
-    border: 2px solid var(--ps-gold);
-    background: transparent;
-    color: var(--ps-gold);
-    border-radius: 8px;
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 6px 6px 0 0;
+    color: var(--text-muted);
     cursor: pointer;
     font-size: 0.95rem;
-    font-weight: bold;
-    transition: all 0.2s;
+    font-weight: 600;
+    transition: all 0.2s ease;
   }
-  .mode-btn:hover, .mode-btn.active {
-    background: var(--ps-gold);
-    color: var(--ps-navy);
+  .mode-btn:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .mode-btn.active {
+    color: var(--accent-blue);
+    border-bottom-color: var(--accent-blue);
+    background: rgba(56, 189, 248, 0.08);
   }
 
   /* ── OS FILTER ── */
@@ -95,7 +152,7 @@
   .filter-btn.win  { background: var(--win-color);   color: #fff; }
   .filter-btn.mac  { background: var(--mac-color);   color: #fff; }
   .filter-btn.linux{ background: var(--linux-color); color: #fff; }
-  .filter-btn.all  { background: #444; color: #fff; }
+  .filter-btn.all  { background: #475569; color: #fff; }
 
   /* ── SCOREBOARD ── */
   .scoreboard {
@@ -104,22 +161,22 @@
     gap: 24px;
     margin-bottom: 16px;
     font-size: 0.9rem;
-    color: #ccc;
+    color: var(--text-muted);
   }
-  .scoreboard span { color: var(--ps-gold); font-weight: bold; font-size: 1.1rem; }
+  .scoreboard span { color: var(--accent-blue); font-weight: bold; font-size: 1.1rem; }
 
   /* ── PROGRESS BAR ── */
   .progress-wrap {
     max-width: 700px;
     margin: 0 auto 16px;
-    background: #1a3a5c;
+    background: var(--bg-color);
     border-radius: 8px;
     height: 8px;
     overflow: hidden;
   }
   .progress-fill {
     height: 100%;
-    background: var(--ps-gold);
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
     transition: width 0.4s ease;
     border-radius: 8px;
   }
@@ -137,14 +194,14 @@
     transform-style: preserve-3d;
     transition: transform 0.55s ease;
     cursor: pointer;
-    border-radius: 16px;
+    border-radius: 12px;
   }
   .card.flipped { transform: rotateY(180deg); }
   .card-face {
     position: absolute;
     width: 100%;
     min-height: 260px;
-    border-radius: 16px;
+    border-radius: 12px;
     backface-visibility: hidden;
     display: flex;
     flex-direction: column;
@@ -154,12 +211,12 @@
     text-align: center;
   }
   .card-front {
-    background: #0d2a4a;
-    border: 2px solid var(--ps-gold);
+    background: var(--bg-color);
+    border: 1px solid rgba(56, 189, 248, 0.4);
   }
   .card-back {
-    background: #0a3d1f;
-    border: 2px solid #4caf50;
+    background: #0b2a1c;
+    border: 1px solid var(--success-green);
     transform: rotateY(180deg);
   }
   .os-tag {
@@ -179,32 +236,32 @@
     font-family: 'Courier New', monospace;
     font-size: 2rem;
     font-weight: bold;
-    color: var(--ps-gold);
+    color: var(--accent-blue);
     margin-bottom: 10px;
     word-break: break-all;
   }
   .card-hint {
     font-size: 0.8rem;
-    color: #aaa;
+    color: var(--text-muted);
     margin-top: 10px;
   }
   .answer-title {
     font-size: 0.85rem;
-    color: #aaa;
+    color: var(--text-muted);
     margin-bottom: 8px;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
   .answer-text {
     font-size: 1.15rem;
-    color: #fff;
+    color: var(--text-main);
     font-weight: 600;
     margin-bottom: 10px;
   }
   .example-text {
     font-family: 'Courier New', monospace;
     font-size: 0.85rem;
-    color: #a5d6a7;
+    color: #86efac;
     background: rgba(0,0,0,0.3);
     padding: 6px 14px;
     border-radius: 6px;
@@ -217,7 +274,7 @@
     margin-top: 10px;
   }
 
-  /* ── FLASHCARD CONTROLS ── */
+  /* ── BUTTONS ── */
   .fc-controls {
     display: flex;
     justify-content: center;
@@ -226,38 +283,39 @@
     flex-wrap: wrap;
   }
   .fc-btn {
-    padding: 10px 26px;
-    border-radius: 8px;
+    padding: 10px 22px;
+    border-radius: 6px;
     border: none;
     cursor: pointer;
-    font-weight: bold;
+    font-weight: 700;
     font-size: 0.95rem;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s ease;
   }
-  .fc-btn:hover { opacity: 0.85; }
-  .btn-prev { background: #444; color: #fff; }
-  .btn-next { background: var(--ps-blue); color: #fff; }
-  .btn-shuffle { background: #6a1b9a; color: #fff; }
-  .btn-reset  { background: #37474f; color: #fff; }
+  .fc-btn:hover { opacity: 0.88; }
+  .btn-prev    { background: #475569; color: #fff; }
+  .btn-next    { background: linear-gradient(135deg, var(--accent-blue), #0284c7); color: #0f172a; }
+  .btn-shuffle { background: linear-gradient(135deg, var(--accent-purple), #7e22ce); color: #fff; }
+  .btn-reset   { background: #334155; color: #fff; }
 
   /* ── QUIZ MODE ── */
   #quiz-section { max-width: 700px; margin: 0 auto; }
   .quiz-question {
-    background: #0d2a4a;
-    border: 2px solid var(--ps-gold);
-    border-radius: 14px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
     padding: 26px 24px;
     margin-bottom: 16px;
   }
   .quiz-q-text {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
+    font-weight: 600;
     margin-bottom: 18px;
     line-height: 1.5;
   }
   .quiz-q-text .cmd-inline {
     font-family: 'Courier New', monospace;
-    background: rgba(247,221,99,0.15);
-    color: var(--ps-gold);
+    background: rgba(56,189,248,0.15);
+    color: var(--accent-blue);
     padding: 2px 8px;
     border-radius: 4px;
   }
@@ -270,40 +328,40 @@
   .opt-btn {
     padding: 12px 14px;
     border-radius: 8px;
-    border: 2px solid #1a3a5c;
-    background: #1a3a5c;
-    color: #fff;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-main);
     cursor: pointer;
     font-size: 0.9rem;
     text-align: left;
     transition: all 0.2s;
     line-height: 1.4;
   }
-  .opt-btn:hover:not(:disabled) { border-color: var(--ps-gold); background: #1e4a70; }
-  .opt-btn.correct { background: var(--correct); border-color: #66bb6a; }
-  .opt-btn.wrong   { background: var(--wrong);   border-color: #ef9a9a; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent-purple); background: rgba(168,85,247,0.1); }
+  .opt-btn.correct { background: rgba(34,197,94,0.2); border-color: var(--success-green); color: #86efac; font-weight: bold; }
+  .opt-btn.wrong   { background: rgba(239,68,68,0.2); border-color: var(--error-red); color: #fca5a5; }
   .opt-btn:disabled { cursor: default; }
   .feedback-box {
     margin-top: 14px;
     padding: 12px 16px;
-    border-radius: 8px;
+    border-radius: 6px;
     font-size: 0.9rem;
     line-height: 1.5;
     display: none;
   }
   .feedback-box.show { display: block; }
-  .feedback-box.correct-fb { background: rgba(46,125,50,0.3); border: 1px solid #66bb6a; }
-  .feedback-box.wrong-fb   { background: rgba(198,40,40,0.3);  border: 1px solid #ef9a9a; }
+  .feedback-box.correct-fb { background: rgba(34,197,94,0.15); border: 1px solid var(--success-green); }
+  .feedback-box.wrong-fb   { background: rgba(239,68,68,0.15); border: 1px solid var(--error-red); }
   .quiz-next-btn {
     display: none;
     margin: 14px auto 0;
     padding: 10px 30px;
-    background: var(--ps-blue);
-    color: #fff;
+    background: linear-gradient(135deg, var(--accent-blue), #0284c7);
+    color: #0f172a;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: bold;
+    font-weight: 700;
     font-size: 0.95rem;
   }
   .quiz-next-btn.show { display: block; }
@@ -312,30 +370,31 @@
   #match-section { max-width: 800px; margin: 0 auto; }
   .match-instructions {
     text-align: center;
-    color: #ccc;
+    color: var(--text-muted);
     font-size: 0.9rem;
+    margin-top: 0;
     margin-bottom: 16px;
   }
   .match-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 15px;
   }
   @media(max-width:550px){ .match-grid { grid-template-columns: 1fr; } }
   .match-col { display: flex; flex-direction: column; gap: 10px; }
   .match-col h3 {
     text-align: center;
-    color: var(--ps-gold);
+    color: var(--accent-blue);
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 4px;
+    margin: 0 0 4px;
   }
   .match-item {
     padding: 12px 14px;
     border-radius: 8px;
-    border: 2px solid #1a3a5c;
-    background: #1a3a5c;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
     cursor: pointer;
     font-size: 0.88rem;
     text-align: center;
@@ -345,17 +404,19 @@
     align-items: center;
     justify-content: center;
     line-height: 1.3;
+    margin-bottom: 10px;
+    user-select: none;
   }
   .match-item.cmd-item {
     font-family: 'Courier New', monospace;
-    color: var(--ps-gold);
+    color: var(--accent-blue);
     font-size: 1rem;
     font-weight: bold;
   }
-  .match-item:hover:not(.matched):not(.wrong-match) { border-color: var(--ps-gold); }
-  .match-item.selected { border-color: var(--ps-gold); background: #1e4a70; }
-  .match-item.matched  { border-color: #66bb6a; background: rgba(46,125,50,0.35); cursor: default; opacity: 0.7; }
-  .match-item.wrong-match { border-color: #ef9a9a; background: rgba(198,40,40,0.3); }
+  .match-item:hover:not(.matched):not(.wrong-match) { border-color: var(--accent-blue); }
+  .match-item.selected { border-color: var(--accent-blue); background: rgba(56,189,248,0.15); }
+  .match-item.matched  { border-color: var(--success-green); background: rgba(34,197,94,0.15); color: #86efac; cursor: default; opacity: 0.85; }
+  .match-item.wrong-match { border-color: var(--error-red); background: rgba(239,68,68,0.2); }
   .match-controls {
     display: flex;
     justify-content: center;
@@ -368,9 +429,9 @@
   .results-panel {
     max-width: 600px;
     margin: 20px auto;
-    background: #0d2a4a;
-    border: 2px solid var(--ps-gold);
-    border-radius: 16px;
+    background: var(--bg-color);
+    border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 12px;
     padding: 30px 24px;
     text-align: center;
     display: none;
@@ -379,10 +440,10 @@
   .results-score {
     font-size: 3rem;
     font-weight: bold;
-    color: var(--ps-gold);
+    color: var(--accent-blue);
   }
-  .results-label { color: #ccc; margin-bottom: 16px; }
-  .results-msg { font-size: 1rem; color: #fff; margin-bottom: 20px; line-height: 1.5; }
+  .results-label { color: var(--text-muted); margin-bottom: 16px; }
+  .results-msg { font-size: 1rem; color: var(--text-main); margin-bottom: 20px; line-height: 1.5; }
   .results-breakdown {
     display: flex;
     justify-content: center;
@@ -391,12 +452,12 @@
   }
   .rb-item { text-align: center; }
   .rb-num { font-size: 1.8rem; font-weight: bold; }
-  .rb-num.green { color: #66bb6a; }
-  .rb-num.red   { color: #ef9a9a; }
-  .rb-lbl { font-size: 0.8rem; color: #aaa; }
+  .rb-num.green { color: #86efac; }
+  .rb-num.red   { color: #fca5a5; }
+  .rb-lbl { font-size: 0.8rem; color: var(--text-muted); }
 
   /* ── REFERENCE TABLE ── */
-  #ref-section { max-width: 900px; margin: 0 auto; }
+  #ref-section { max-width: 100%; margin: 0 auto; }
   .ref-filter {
     display: flex;
     justify-content: center;
@@ -418,7 +479,7 @@
   .ref-filter-btn.win   { background: var(--win-color);   color: #fff; }
   .ref-filter-btn.mac   { background: var(--mac-color);   color: #fff; }
   .ref-filter-btn.linux { background: var(--linux-color); color: #fff; }
-  .ref-filter-btn.all   { background: #444; color: #fff; }
+  .ref-filter-btn.all   { background: #475569; color: #fff; }
   .ref-search {
     display: block;
     margin: 0 auto 14px;
@@ -426,35 +487,36 @@
     width: 100%;
     max-width: 400px;
     border-radius: 8px;
-    border: 2px solid #1a3a5c;
-    background: #0d2a4a;
-    color: #fff;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-main);
     font-size: 0.9rem;
   }
-  .ref-search::placeholder { color: #666; }
+  .ref-search:focus { outline: none; border-color: var(--accent-blue); }
+  .ref-search::placeholder { color: #64748b; }
   .ref-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.85rem;
   }
   .ref-table th {
-    background: var(--ps-navy);
-    color: var(--ps-gold);
+    background: var(--bg-color);
+    color: var(--accent-blue);
     padding: 10px 12px;
     text-align: left;
-    border-bottom: 2px solid var(--ps-gold);
+    border-bottom: 2px solid var(--accent-blue);
     position: sticky;
     top: 0;
   }
   .ref-table td {
     padding: 9px 12px;
-    border-bottom: 1px solid #1a3a5c;
+    border-bottom: 1px solid var(--border-color);
     vertical-align: top;
   }
-  .ref-table tr:hover td { background: #0d2a4a; }
+  .ref-table tr:hover td { background: rgba(56,189,248,0.06); }
   .ref-table .cmd-cell {
     font-family: 'Courier New', monospace;
-    color: var(--ps-gold);
+    color: var(--accent-blue);
     font-weight: bold;
     white-space: nowrap;
   }
@@ -472,9 +534,9 @@
   .os-pill.linux { background: var(--linux-color); }
   .ref-table-wrap {
     max-height: 500px;
-    overflow-y: auto;
+    overflow: auto;
     border-radius: 10px;
-    border: 1px solid #1a3a5c;
+    border: 1px solid var(--border-color);
   }
 
   /* ── HIDDEN ── */
@@ -483,24 +545,26 @@
 
   footer {
     text-align: center;
-    color: #555;
+    color: var(--text-muted);
     font-size: 0.75rem;
     margin-top: 30px;
-    padding-bottom: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>⌨️ CompTIA A+ Command Line Challenge</h1>
-  <p>Master the CLI commands tested on the A+ exams</p>
-  <div style="margin-top:10px;">
-    <span class="badge">220-1201 Core 1</span>
-    <span class="badge">220-1202 Core 2</span>
-    <span class="badge">Windows · macOS · Linux</span>
-  </div>
-</header>
+<div class="aplus-container">
+
+<!-- Top Navigation Header -->
+<div class="top-header">
+  <a href="index.html" class="back-btn">&larr; Return to Main Page</a>
+  <span class="badge">CompTIA A+ 220-1201 &amp; 220-1202</span>
+</div>
+
+<h1>⌨️ CompTIA A+ Command Line Challenge</h1>
+<p class="subtitle">Master the CLI commands tested on the A+ exams across Windows, macOS, and Linux.</p>
 
 <!-- MODE SELECTOR -->
 <div class="mode-bar">
@@ -535,7 +599,7 @@
       <div class="card-face card-front" id="card-front">
         <div class="os-tag" id="fc-os-tag">Windows</div>
         <div class="cmd-text" id="fc-cmd">ipconfig</div>
-        <div style="color:#aaa;font-size:0.9rem;margin-top:8px;" id="fc-category">Networking</div>
+        <div style="color:#94a3b8;font-size:0.9rem;margin-top:8px;" id="fc-category">Networking</div>
         <div class="card-hint">Click to reveal definition →</div>
       </div>
       <div class="card-face card-back" id="card-back">
@@ -553,8 +617,8 @@
     <button class="fc-btn btn-reset" onclick="resetScores()">↺ Reset</button>
   </div>
   <div style="display:flex;justify-content:center;gap:14px;margin-top:14px;" id="know-btns">
-    <button class="fc-btn" style="background:#c62828;" onclick="markCard(false)">❌ Still Learning</button>
-    <button class="fc-btn" style="background:#2e7d32;" onclick="markCard(true)">✅ Got It</button>
+    <button class="fc-btn" style="background:#c62828;color:#fff;" onclick="markCard(false)">❌ Still Learning</button>
+    <button class="fc-btn" style="background:#2e7d32;color:#fff;" onclick="markCard(true)">✅ Got It</button>
   </div>
 </div>
 
@@ -588,7 +652,7 @@
   </div>
   <div class="results-panel" id="match-results">
     <div class="results-score">🎉</div>
-    <div class="results-label" style="font-size:1.3rem;color:var(--ps-gold);font-weight:bold;">All Matched!</div>
+    <div class="results-label" style="font-size:1.3rem;color:var(--accent-blue);font-weight:bold;">All Matched!</div>
     <div class="results-msg" id="match-msg"></div>
     <button class="fc-btn btn-shuffle" onclick="initMatch()" style="margin:0 auto;display:block;">🔀 New Round</button>
   </div>
@@ -620,6 +684,8 @@
 </div>
 
 <footer>CompTIA A+ 220-1201 &amp; 220-1202 | Per Scholas IT Support | Built with ❤️ for learners</footer>
+
+</div><!-- /.aplus-container -->
 
 <script>
 // ══════════════════════════════════════════════
@@ -942,7 +1008,7 @@ function buildQuizHTML(qType, qText, options, correct, q, idx, total) {
     <div class="quiz-question">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <span class="os-tag ${q.os}" style="position:static;margin:0;">${osLabel(q.os)}</span>
-        <span style="color:#aaa;font-size:0.8rem;">Q ${idx+1} / ${total}</span>
+        <span style="color:#94a3b8;font-size:0.8rem;">Q ${idx+1} / ${total}</span>
       </div>
       <div class="quiz-q-text">${qText}</div>
       <div class="options-grid">${optBtns}</div>
@@ -978,7 +1044,7 @@ function checkAnswer(btn, selected, correct) {
 function getExtraInfo(answer) {
   const match = COMMANDS.find(c => c.answer === answer || c.cmd === answer);
   if (!match) return '';
-  return `<br><span style="font-family:monospace;color:#a5d6a7;">Example: ${match.example}</span>`;
+  return `<br><span style="font-family:monospace;color:#86efac;">Example: ${match.example}</span>`;
 }
 
 function quizNext() {
@@ -1131,7 +1197,7 @@ function renderRefTable(os, search) {
       <td class="cmd-cell">${c.cmd}</td>
       <td><span class="os-pill ${c.os}">${osLabel(c.os)}</span></td>
       <td>${c.answer}</td>
-      <td><span style="font-family:monospace;font-size:0.8rem;color:#a5d6a7;">${c.example}</span></td>
+      <td><span style="font-family:monospace;font-size:0.8rem;color:#86efac;">${c.example}</span></td>
       <td style="color:#80cbc4;font-size:0.78rem;">${c.obj}</td>
     </tr>
   `).join('');
