@@ -1,409 +1,841 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CompTIA A+ Core 1 Practice Quiz</title>
-<style>
-:root{--bg-color:#0f172a;--card-bg:#1e293b;--accent-blue:#38bdf8;--accent-purple:#a855f7;--text-main:#f8fafc;--text-muted:#94a3b8;--success-green:#22c55e;--error-red:#ef4444;--border-color:rgba(255,255,255,.1)}
-*{box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg-color);color:var(--text-main);margin:0;padding:20px;min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
-.aplus-container{width:100%;max-width:900px;margin:20px auto;padding:2.5rem;background:var(--card-bg);border-radius:12px;border:1px solid var(--border-color);box-shadow:0 10px 25px rgba(0,0,0,.3)}
-.top-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:25px;padding-bottom:15px;border-bottom:1px solid var(--border-color)}
-.back-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(255,255,255,.08);color:var(--text-main);text-decoration:none;border-radius:6px;font-weight:600;font-size:.9rem;border:1px solid var(--border-color);transition:all .2s}
-.back-btn:hover{background:rgba(255,255,255,.15);border-color:var(--accent-blue);color:var(--accent-blue)}
-.badge{font-size:.85rem;font-weight:600;color:var(--accent-blue);background:rgba(56,189,248,.1);padding:6px 14px;border-radius:20px;border:1px solid rgba(56,189,248,.3)}
-h1{font-size:2rem;margin:0 0 10px;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-p.subtitle{color:var(--text-muted);margin:0 0 25px}
-.scoreboard{display:flex;justify-content:center;gap:24px;margin-bottom:16px;font-size:.9rem;color:var(--text-muted)}
-.scoreboard span{color:var(--accent-blue);font-weight:bold;font-size:1.1rem}
-.progress-wrap{max-width:700px;margin:0 auto 16px;background:var(--bg-color);border-radius:8px;height:8px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple));transition:width .4s;border-radius:8px}
-#quiz-section{max-width:700px;margin:0 auto}
-.quiz-question{background:var(--bg-color);border:1px solid var(--border-color);border-radius:10px;padding:26px 24px;margin-bottom:16px}
-.quiz-q-text{font-size:1.1rem;font-weight:600;margin-bottom:18px;line-height:1.5;white-space:pre-line}
-.tag{font-size:.75rem;font-weight:bold;padding:3px 12px;border-radius:12px;background:#475569;text-transform:uppercase;letter-spacing:1px}
-.tag.multi{background:var(--accent-purple)}
-.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:500px){.options-grid{grid-template-columns:1fr}}
-.opt-btn{padding:12px 14px;border-radius:8px;border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-main);cursor:pointer;font-size:.9rem;text-align:left;transition:all .2s;line-height:1.4}
-.opt-btn:hover:not(:disabled){border-color:var(--accent-purple);background:rgba(168,85,247,.1)}
-.opt-btn.picked{border-color:var(--accent-blue);background:rgba(56,189,248,.15)}
-.opt-btn.correct{background:rgba(34,197,94,.2);border-color:var(--success-green);color:#86efac;font-weight:bold}
-.opt-btn.wrong{background:rgba(239,68,68,.2);border-color:var(--error-red);color:#fca5a5}
-.opt-btn:disabled{cursor:default}
-.feedback-box{margin-top:14px;padding:12px 16px;border-radius:6px;font-size:.9rem;display:none}
-.feedback-box.show{display:block}
-.correct-fb{background:rgba(34,197,94,.15);border:1px solid var(--success-green)}
-.wrong-fb{background:rgba(239,68,68,.15);border:1px solid var(--error-red)}
-.fc-btn{padding:10px 30px;border-radius:6px;border:none;cursor:pointer;font-weight:700;font-size:.95rem;background:linear-gradient(135deg,var(--accent-blue),#0284c7);color:#0f172a;display:none;margin:14px auto 0}
-.fc-btn.show{display:block}
-.btn-shuffle{background:linear-gradient(135deg,var(--accent-purple),#7e22ce);color:#fff}
-.results-panel{max-width:600px;margin:20px auto;background:var(--bg-color);border:1px solid rgba(56,189,248,.4);border-radius:12px;padding:30px 24px;text-align:center;display:none}
-.results-panel.show{display:block}
-.results-score{font-size:3rem;font-weight:bold;color:var(--accent-blue)}
-.results-label{color:var(--text-muted);margin-bottom:16px}
-.results-breakdown{display:flex;justify-content:center;gap:30px;margin-bottom:20px}
-.rb-num{font-size:1.8rem;font-weight:bold}.green{color:#86efac}.red{color:#fca5a5}
-.rb-lbl{font-size:.8rem;color:var(--text-muted)}
-.review{text-align:left;margin:16px 0;font-size:.85rem;max-height:300px;overflow:auto}
-.review div{padding:8px 0;border-bottom:1px solid var(--border-color)}
-footer{text-align:center;color:var(--text-muted);font-size:.75rem;margin-top:30px;padding-top:15px;border-top:1px solid var(--border-color)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompTIA A+ (220-1201) Study & Exam Simulator</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-2: #a78bfa;
+      --primary-hover: #7dd3fc;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --on-accent: #0f172a;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .header-left { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .return-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .return-link:hover { color: var(--primary); border-color: var(--primary); }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      -webkit-text-fill-color: var(--primary);
+    }
+    main { max-width: 860px; width: 100%; margin: 2rem auto; padding: 0 1.25rem; flex: 1; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.75rem;
+    }
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+    h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.75rem; }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .mode-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .mode-card:hover { border-color: var(--primary); box-shadow: 0 4px 16px rgba(56, 189, 248, 0.12); }
+    .mode-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .count-selector { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .count-btn {
+      flex: 1;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .count-btn:hover { border-color: var(--primary); }
+    .count-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-color: transparent;
+      color: var(--on-accent);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: filter 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: var(--on-accent);
+      width: 100%;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.06); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--primary); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .status-banner {
+      font-size: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    code { color: var(--primary); }
+    .file-fallback { display: inline-flex; align-items: center; gap: 0.5rem; }
+    input[type="file"] { font-size: 0.8rem; color: var(--muted); }
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
+      padding: 0.25rem 0.75rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .timer.low {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 50% { opacity: 0.55; } }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .domain-tag { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 0.5rem; }
+    .question-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 0.4rem; white-space: pre-line; }
+    .select-hint { font-size: 0.82rem; color: var(--primary-2); font-weight: 700; margin-bottom: 1.15rem; }
+    .options-list { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.5rem; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      background: var(--bg);
+      text-align: left;
+      width: 100%;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .option-item:hover:not(.locked) { border-color: var(--primary); background: rgba(56, 189, 248, 0.07); }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-item.correct { border-color: var(--success); background: var(--success-soft); }
+    .option-item.incorrect { border-color: var(--danger); background: var(--danger-soft); }
+    .option-key {
+      font-weight: 800;
+      min-width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .option-item.selected .option-key { background: var(--primary); color: var(--on-accent); border-color: var(--primary); }
+    .option-item.correct .option-key { background: var(--success); color: var(--on-accent); border-color: var(--success); }
+    .option-item.incorrect .option-key { background: var(--danger); color: var(--on-accent); border-color: var(--danger); }
+    .feedback-box { padding: 0.85rem 1rem; border-radius: 10px; font-size: 0.9rem; margin-bottom: 1.25rem; display: none; }
+    .feedback-box.correct { display: block; background: var(--success-soft); border: 1px solid var(--success); color: var(--success); }
+    .feedback-box.incorrect { display: block; background: var(--danger-soft); border: 1px solid var(--danger); color: var(--danger); }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .nav-row .btn { width: auto; min-width: 110px; }
+    .score-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .score-big {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+    .domain-breakdown { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem; }
+    .domain-row { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 1rem; }
+    .domain-row-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+    .domain-name { font-weight: 600; font-size: 0.95rem; }
+    .strength-pill { font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; }
+    .pill-strong { background: var(--success-soft); color: var(--success); }
+    .pill-moderate { background: var(--warning-soft); color: var(--warning); }
+    .pill-weak { background: var(--danger-soft); color: var(--danger); }
+    .bar-track { width: 100%; height: 8px; background: var(--surface); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .review-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .review-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      font-size: 0.9rem;
+    }
+    .review-card.is-correct { border-left-color: var(--success); }
+    .review-card.is-wrong { border-left-color: var(--danger); }
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
-<div class="aplus-container">
-<div class="top-header">
-  <a href="index.html" class="back-btn">&larr; Return to Main Page</a>
-  <span class="badge">CompTIA A+ 220-1201 Core 1</span>
-</div>
-<h1>🧠 CompTIA A+ Core 1 Practice Quiz</h1>
-<p class="subtitle">Questions and answer choices are shuffled on every run.</p>
-<div class="scoreboard" id="scoreboard">Question <span id="q-num">1</span> of <span id="q-total">1</span> &nbsp;|&nbsp; ✅ <span id="s-ok">0</span> &nbsp; ❌ <span id="s-bad">0</span></div>
-<div class="progress-wrap"><div class="progress-fill" id="pf"></div></div>
-<div id="quiz-section">
-  <div id="quiz-container"></div>
-  <div class="results-panel" id="results">
-    <div class="results-score" id="pct">0%</div>
-    <div class="results-label">Quiz Complete</div>
-    <div class="results-breakdown">
-      <div><div class="rb-num green" id="r-ok">0</div><div class="rb-lbl">Correct</div></div>
-      <div><div class="rb-num red" id="r-bad">0</div><div class="rb-lbl">Wrong</div></div>
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <a id="returnLink" class="return-link" href="../">&larr; Return</a>
+        <div class="brand">
+          <span>CompTIA A+ 220-1201</span>
+          <span class="badge">Core 1 Prep</span>
+        </div>
+      </div>
+      <button id="homeBtn" class="btn btn-secondary hidden" onclick="returnHome()">Exit Session</button>
     </div>
-    <div id="msg" style="margin-bottom:12px"></div>
-    <div class="review" id="review"></div>
-    <button class="fc-btn btn-shuffle show" onclick="start()">🔄 Retake (new shuffle)</button>
-  </div>
-</div>
-<footer>CompTIA A+ 220-1201 | Per Scholas IT Support | Built with ❤️ for learners</footer>
-</div>
-<script>
-// a = array of correct answer indices (position in o as written below)
-const BANK=[
-{n:4,q:"Multiple companies working together on a contract for an extended time decide that resources in a single cloud platform would work best during the project's duration. What cloud type do the companies utilize?",o:["Public cloud","Hybrid cloud","Community cloud","Private cloud"],a:[2]},
-{n:5,q:"As the network engineer for a large financial institution, you have been given the responsibility to provide a new financial desktop to the financial advisors in all company branch offices.\n\nThe requirements for the software desktop include:\n- It must be a virtualization solution.\n- It must be hosted in the cloud by a third party.\n- It must run on a tablet.\n\nWhich of the following virtualization types BEST meets your desktop software requirements?",o:["Container virtualization","Type 2 hypervisor","VDI","Type 1 hypervisor"],a:[2]},
-{n:6,q:"An organization with limited resources would like to upgrade its small network to increase its security. However, the organization requires a few legacy applications running on two older, non-supported operating systems. With only one desktop to spare, what solution would meet the organization's needs?",o:["Client-side virtualization","Server-side virtualization","Cloud scalability","Application virtualization"],a:[0]},
-{n:7,q:"Which of the following BEST describes the primary reason RS-232 serial ports are considered a legacy interface in modern computing?",o:["RS-232 serial ports transmit data at slower rates compared to modern interfaces like USB.","RS-232 serial ports are incompatible with modern operating systems.","RS-232 serial ports are physically larger than modern connectors like USB-C.","RS-232 serial ports are unable to support digital data transmission."],a:[0]},
-{n:8,q:"A company uses a database that a developer wrote in-house. Since the database is not supported and the developer has left the organization, what is the database considered to be?",o:["Embedded system","UTM","BYOD","Legacy system"],a:[3]},
-{n:9,q:"An engineer traveled to a new location that does not have wireless connectivity yet. What cell phone technology could they use to connect the laptop to the internet?",o:["Bluetooth","Hotspot","Wi-Fi","Near-field communication"],a:[1]},
-{n:10,q:"A user reports that their printer is displaying a \"Tray Not Recognized\" error.\n\nYou inspect the printer and notice that the tray is properly inserted and locked into place.\n\nWhat should you do next to resolve the issue?",o:["Verify that the printer is connected to the correct Wi-Fi network.","Check the tray's sensors for dirt or debris and clean them if necessary.","Replace the printer's toner cartridge to ensure proper functionality.","Restart the user's computer to refresh the printer connection."],a:[1]},
-{n:11,q:"You were recently hired by a small startup company. The company is in a small office and has several remote employees.\n\nYou have been asked to find a business service that would accommodate the company's current size but would also be able to scale as the company grows. The service needs to provide adequate storage as well as additional computing power.\n\nWhich cloud service model would BEST fit these requirements?",o:["PaaS","IaaS","DaaS","SaaS"],a:[1]},
-{n:12,q:"A company is evaluating whether to allow employees to install apps on their work-issued mobile devices.\n\nThe IT department is concerned about security risks and wants to ensure that apps do not access sensitive data without permission.\n\nWhich of the following strategies would BEST address the IT department's concerns?",o:["Require employees to install apps from third-party app stores that provide free versions of paid apps to reduce costs.","Allow employees to install apps from any source as long as they use antivirus software on their devices.","Restrict employees to only using pre-installed apps and block the installation of any new apps.","Require employees to only install apps from trusted sources like the Apple App Store or Google Play Store and review app permissions regularly."],a:[3]},
-{n:13,q:"A computer technician starts a computer that has received a trouble ticket for not working correctly. Upon turning on the computer, the technician observed the computer making a continuous beeping sound. What does this beeping sound signify as an issue?",o:["The display is faulty, or the POST procedure is not executing.","The power-on self-test (POST) test has completed as normal.","A power supply, a motherboard problem, or a faulty onboard speaker has occurred.","There is a problem with system memory modules or the memory controller."],a:[3]},
-{n:14,q:"You are tasked with upgrading a desktop PC to support a new sound card.\n\nThe motherboard has both PCI and PCIe slots available. The sound card you purchased is a PCI card.\n\nWhat should you do to ensure the sound card is installed and functions properly?",o:["Install the sound card into an available PCI slot.","Install the sound card into a DIMM slot for better compatibility.","Install the sound card into any available PCIe slot.","Install the sound card into the CPU socket for faster processing."],a:[0]},
-{n:15,q:"After removing the printed paper from your laser printer, the toner smudges and can be wiped off in places.\n\nWhich of the following printer components is MOST likely causing the problem?",o:["Print drum","Secondary corona","Primary corona","Fuser rollers"],a:[3]},
-{n:16,q:"A gamer wants to build a new desktop completely from scratch, and the standard regular case has just come in. Which type of motherboard should the gamer order?",o:["ITX","mATX","RAID","ATX"],a:[3]},
-{n:17,q:"A field technician is trying to connect their Bluetooth-enabled keyboard to their mobile device for easier data entry.\n\nThe technician has enabled Bluetooth on their mobile device, but the keyboard is not appearing in the list of available devices.\n\nWhat should you do next to enable pairing between the keyboard and the mobile device?",o:["Enable Airplane Mode on the mobile device and then disable it.","Update the mobile device's Bluetooth drivers.","Restart the mobile device to refresh the Bluetooth settings.","Put the keyboard into pairing mode."],a:[3]},
-{n:18,q:"A company has contracted a remote data center to offer exclusive access to the platform as a service resource to its internal business users. How would such a cloud solution be classed?",o:["As a private deployment model","As a multitenant service","As a hybrid deployment model","As a virtual desktop infrastructure"],a:[0]},
-{n:19,q:"A network administrator troubleshoots a video conferencing application that occasionally experiences minor glitches, such as dropped video frames or slight audio delays.\n\nAfter analyzing the network traffic, the administrator observes that the application uses a connectionless protocol with minimal overhead.\n\nBased on this information, which conclusion can the administrator make about the protocol being used and its suitability for the application?",o:["The application uses UDP, which is suitable because it prioritizes speed and can tolerate minor data loss.","The application uses HTTPS, which is unsuitable because it is designed for secure web browsing, not video conferencing.","The application uses TCP, which is unsuitable because it prioritizes reliability over speed.","The application uses SSH, which is unsuitable because it is designed for secure remote access, not real-time communication."],a:[0]},
-{n:20,q:"A client complains that their computer intermittently fails to boot, displaying a \"Missing Operating System\" error. You have confirmed that the boot order is correct, and the drive is detected in the UEFI/BIOS.\n\nWhat should you analyze next to identify the root cause of the boot sector issue?",o:["Examine the drive for file system corruption or logical errors.","Replace the SATA cables connecting the drive to the motherboard.","Test the RAM modules for any faults or errors.","Check for any recent changes in the system firmware settings."],a:[0]},
-{n:21,q:"Which of the following is a key benefit of the Apple Lightning connector compared to older connectors?",o:["It only fits into the device in one orientation.","It transfers data at faster speeds than USB-C.","It is smaller and reversible for easy connection.","It supports wireless charging."],a:[2]},
-{n:22,q:"An upcoming project will require a system administrator to deploy a client-side virtualization workstation. What resource requirements must the system administrator identify for the hypervisor and of each guest before installation? (Select all that apply.)",o:["System memory","Mass Storage","Sandbox","CPU"],a:[0,1,3]},
-{n:23,q:"You are configuring a small office/home office (SOHO) network. You notice that devices on your local network can communicate with each other but cannot access the internet.\n\nUpon investigation, you find that the router's IPv4 forwarding feature is disabled.\n\nWhat action should you take to resolve the issue and enable internet connectivity for the devices on your network?",o:["Configure a new subnet mask for the local network.","Enable IPv4 forwarding on the router.","Assign static IP addresses to all devices on the network.","Enable NAT (Network Address Translation) on the router."],a:[1]},
-{n:24,q:"A customer informed desktop support that a logo keeps appearing on the bottom right corner of the monitor, even when trying to open different application windows or when playing other videos in full-screen mode. Desktop support discovered that the monitor displayed a burned-in image from the screensaver. How would the desktop support resolve this issue?",o:["Change the video cables or connectors.","Change the customer's monitor with a new monitor.","Change the ambient light settings.","Change the video setting's resolution."],a:[1]},
-{n:25,q:"Which of the following statements best describes the security implications of using Lightweight Directory Access Protocol (LDAP) in a network environment?",o:["LDAP uses Datagram Transport Layer Security (DTLS) to secure data transmissions, providing robust security for directory services.","LDAP can be secured by using Secure Sockets Layer (SSL) or Transport Layer Security (TLS) to encrypt data transmissions.","LDAP does not support any form of encryption, making it unsuitable for environments where data security is a concern.","LDAP inherently encrypts all data transmissions, ensuring secure communication between clients and servers."],a:[1]},
-{n:26,q:"You are an IT technician tasked with resolving a RAID failure on a company's server. The server is configured with a RAID 5 array, and users have reported that they are unable to access files stored on the server.\n\nUpon investigation, you find that one of the drives in the array has failed.\n\nWhat is the MOST appropriate action to take to restore the RAID array and ensure data availability?",o:["Reformat the entire RAID array to eliminate any potential corruption.","Replace the failed drive with a new one and rebuild the RAID array.","Remove the failed drive and continue operating with the remaining drives.","Convert the RAID 5 array to RAID 0 for improved performance."],a:[1]},
-{n:27,q:"An avid gamer is building a gaming desktop from the ground up and is calculating power requirements and looking at power supply units (PSUs) that will handle the power spikes. What is the measurement for the PSU's output capability?",o:["Wattage rating","Alternate or direct","Voltage rating","Current rating"],a:[0]},
-{n:28,q:"You are a network administrator tasked with securing remote access to your company's servers. You currently use Telnet for remote terminal access but are concerned about its security vulnerabilities.\n\nYou decide to implement Secure Shell (SSH) instead.\n\nWhich of the following actions should you take to ensure a secure transition from Telnet to SSH?",o:["Implement SSH with public key authentication to enhance security and eliminate the need for password-based logins.","Disable SSH's encryption features to improve connection speed and reduce latency.","Allow both Telnet and SSH to run simultaneously to provide users with a choice of connection methods.","Configure SSH to use the same port as Telnet to maintain compatibility with existing firewall rules."],a:[0]},
-{n:29,q:"An application developer has requested a virtual environment workstation that tests pre-production applications and provides malware analyses with different operating systems and resource constraints. What type of virtualization environment should the application developer expect?",o:["Application virtualization","Client-side virtualization","Container virtualization","Server-side virtualization"],a:[1]},
-{n:30,q:"A grocery store is looking to replace the old deli paper-based ticketing system for its queue. They are looking to set up a tablet that customers can use to select a number for the deli. What component would be necessary to allow customers to touch and tap the screen?",o:["Webcam","Touch pen","Digitizer","Microphone"],a:[2]},
-{n:31,q:"The Chief Information Officer (CIO) of an organization signs a contract with a cloud vendor. The vendor promises to maintain a level of service equal to Five Nines. What does the vendor offer to fulfill this promise?",o:["Shared resources","Metered utilization","High availability","Rapid elasticity"],a:[2]},
-{n:32,q:"A network administrator notices that a workstation is experiencing intermittent connectivity issues.\n\nThe switch interface logs indicate that the port is transitioning between up and down states frequently.\n\nWhich of the following actions should the administrator take FIRST to troubleshoot this issue?",o:["Check the cabling for damage.","Disable port security on the switch.","Replace the NIC on the workstation.","Update the NIC driver on the workstation."],a:[0]},
-{n:33,q:"A technician needs to upgrade components in a laptop. Which component can the technician install without the use of tools?",o:["Wireless card","Battery","Memory","SSD drive"],a:[1]},
-{n:34,q:"An Italian artisan is experimenting with printing digital artwork and has recently purchased a thermal printer. What special specific consideration will thermal printers need?",o:["Thermal print heads","Laser toner","Carriage system","Special paper"],a:[3]},
-{n:35,q:"Which of the following statements is true about adapter cables?",o:["Adapter cables are only used for connecting audio devices.","Adapter cables are used to enhance the speed of data transmission between devices.","Adapter cables are primarily used to connect two devices with the same type of ports.","Adapter cables are used to convert signals from one type of interface to another."],a:[3]},
-{n:36,q:"A server technician sets up a small server at home to keep up with emerging technology and to learn in a test environment at home. However, the technician wants a low power consumption to use a small form factor. Also, since the technician is building it from scratch, what type of motherboard should the technician get?",o:["ATX","mATX","Mini-ITX","CompactFlash"],a:[2]},
-{n:37,q:"Why is maintaining documentation of switch port connections important?",o:["It helps quickly identify device connections during troubleshooting.","It prevents data loss by storing connection backups.","It limits unauthorized access to network ports.","It improves data transmission speeds by reducing latency."],a:[0]},
-{n:38,q:"What causes a mobile device battery to swell?",o:["Improper charging routine","Old battery","Underpowered adapter","Faulty charging circuit"],a:[3]},
-{n:39,q:"Why would hosts NOT need to be configured with a default gateway in an IPv6 implementation with Stateless Address Auto Configuration (SLAAC)?",o:["Spam gateways filter out unwanted messages.","Dual stack allows for IPv6 to fall back to IPv4.","ND allows hosts to discover a router and perform interface address querying functions.","TXT records support network services."],a:[2]},
-{n:40,q:"Which of the following is a key CPU feature required for virtualization performance?",o:["Intel VT-x or AMD-V","HyperThreading","RAID configuration","GPU acceleration"],a:[0]},
-{n:41,q:"Currently, your company is in the process of upgrading security in the company headquarters building by installing biometric sensors to limit access to specific rooms.\n\nYour network switches are PoE-enabled, which allows biometric sensors to connect to switches without an external power source.\n\nWhich of the following PoE standards is designed for use with biometric sensors that require 25 watts?",o:["802.1X","802.11n","802.3af (PoE)","802.3at (PoE+)"],a:[3]},
-{n:42,q:"What is the function of a MAC address in Ethernet networking?",o:["To identify the IP address of a computer on the network","To specify the manufacturer and unique identifier for each network interface","To provide a numerical address that can be used across multiple networks","To encrypt data sent over the network"],a:[1]},
-{n:43,q:"A helpdesk operator sets up printers and looks at speeds with different connections. Which of the following operates at full-duplex?",o:["USB 2","USB 3","Ethernet hub","Bluetooth"],a:[1]},
-{n:44,q:"You are called to troubleshoot a desktop computer that suddenly turns off and does not power back on. Upon inspection, you notice that the LEDs on the front panel are not lit, and the fans are not spinning.\n\nWhat should be your next step to analyze and identify the potential cause of the power issue?",o:["Test the wall socket by plugging in a known-good device, such as a lamp.","Check the UEFI/BIOS settings to ensure the power settings are configured correctly.","Remove the CPU and test it in another working system.","Immediately replace the power supply unit (PSU) with a new one."],a:[0]},
-{n:45,q:"Wi-Fi 5 is designed to work in which band(s)?",o:["2.4 GHz","Neither 2.4 nor 5 GHz","5 GHz","Both 2.4 and 5 GHz"],a:[2]},
-{n:46,q:"You are an IT consultant tasked with designing a network for a company that has multiple offices spread across a single metropolitan area.\n\nThe company requires a network that connects all its offices within the city while maintaining high-speed communication and centralized management.\n\nWhich type of network would BEST suit the company's needs?",o:["Wide Area Network (WAN)","Personal Area Network (PAN)","Local Area Network (LAN)","Metropolitan Area Network (MAN)"],a:[3]},
-{n:47,q:"A user submitted a request for equipment that allows Microsoft Teams meetings to be more private since they work in an open-concept workspace. What computer equipment can help them with this request?",o:["Docking station","Headset","Webcam","Speakers"],a:[1]},
-{n:48,q:"Often described as a hybrid fiber coax (HFC) broadband connection, what type of service combines a fiber optic core network with copper coaxial links to the customer premises?",o:["Cellular","Personal area network (PAN)","Wireless internet service provider (WISP)","Cable"],a:[3]},
-{n:49,q:"Which of the following accurately describes a Type 2 hypervisor? (Select two.)",o:["It acts as a software application.","It acts as an OS on a physical host machine.","It manages access to software programs on the host.","It dramatically improves the performance of a Windows virtual machine.","It can run on any OS."],a:[0,4]},
-{n:50,q:"A support technician manages digital displays but has some older computers with video cards that can support both analog and digital monitors. What type of video interface do these older computers have?",o:["DVI","VGA","DisplayPort","HDMI"],a:[0]},
-{n:51,q:"You are an IT technician tasked with resolving a wired connectivity issue for a workstation in an office. The user reports intermittent connectivity problems.\n\nUpon inspection, you notice that the link LEDs on the network adapter and switch port are flickering inconsistently.\n\nWhat is the BEST next step to troubleshoot and resolve the issue?",o:["Substitute the current patch cord with a known good cable.","Replace the network adapter (NIC) on the workstation.","Use a loopback tool to test the switch port.","Update the NIC's device driver software."],a:[0]},
-{n:52,q:"A technician is replacing a laptop keyboard and notices that the ribbon cable is frayed.\n\nWhat is the BEST course of action to ensure the repair is successful and the laptop functions properly?",o:["Proceed with installing the new keyboard and ignore the frayed ribbon cable.","Reassemble the laptop without replacing the keyboard and inform the user of the issue.","Replace the frayed ribbon cable with a new one before completing the keyboard installation.","Attempt to repair the frayed ribbon cable with electrical tape."],a:[2]},
-{n:53,q:"Which of the following is an extra button or knob on a laptop keyboard that moves the mouse cursor?",o:["Pointing stick","Touchpad","Digitizer","ExpressCard"],a:[0]},
-{n:54,q:"Why is the RISC architecture commonly used in mobile and embedded systems?",o:["It relies on hyper-threading technology to improve multitasking.","It prioritizes cache memory hierarchy to enhance data access speed.","It uses a small, optimized instruction set for faster and more power-efficient execution.","It simplifies programming and supports complex operations."],a:[2]},
-{n:55,q:"A financial institution is reviewing its network security policies to ensure compliance with industry standards. The IT security team is tasked with analyzing the current implementation of Authentication, Authorization, and Accounting (AAA) to identify potential vulnerabilities.\n\nThey discover that user credentials are stored in plaintext, access permissions are manually assigned by individual department heads, and user activity logs are only reviewed on a quarterly basis.\n\nWhich of the following actions should the team prioritize to enhance the security and effectiveness of their AAA implementation?",o:["Encrypt user credentials using a secure hashing algorithm and implement automated access control policies based on user roles.","Implement multi-factor authentication (MFA) for all users and maintain the current quarterly review schedule for user activity logs.","Increase the frequency of user activity log reviews to a monthly basis and continue storing credentials in plaintext for simplicity.","Delegate the responsibility of assigning access permissions to a centralized IT department to ensure consistency across departments."],a:[0]},
-{n:56,q:"A security technician reviews the posture of client machines and finds that the core operating system is not protected. What can the technician do to protect it?",o:["USB permissions","Boot password","Hardware security module (HSM)","TPM"],a:[3]},
-{n:57,q:"Which of the following actions is the most effective way to avoid exceeding a mobile data cap when synchronizing large files like media?",o:["Use a third-party app to compress data before syncing.","Ensure the mobile device is connected to Wi-Fi before syncing.","Disable synchronization for all data types except contacts and calendar items.","Synchronize data only during business hours."],a:[1]},
-{n:58,q:"You are an IT technician setting up an Internet connection for a small office. The ISP has provided a DSL connection, and you need to ensure that the network is properly configured.\n\nWhich of the following steps should you take to connect the DSL modem to the network?",o:["Connect the DSL modem's RJ45 port to the phone line and the RJ11 port to the router.","Connect the DSL modem's RJ11 port to the router and the RJ45 port to the phone line.","Connect the DSL modem's coaxial port to the phone line and the RJ45 port to the router.","Connect the DSL modem's RJ11 port to the phone line and the RJ45 port to the router."],a:[3]},
-{n:59,q:"A system administrator needs to troubleshoot an intermittent connectivity issue on a client PC. While evaluating the patch cable, the system administrator finds exposed wire pairs, likely creating crosstalk or signal disruptions. After snipping the RJ45 cable, what tool would the sysadmin use to remove a small section of the outer jacket to expose the wire pairs?",o:["Crimper","Cable stripper","Loopback plug","Punchdown tool"],a:[1]},
-{n:60,q:"A technician suspects a mobile device to have liquid damage. What should the technician do first?",o:["Replace the screen.","Replace the battery.","Power off the device.","Request a warranty replacement."],a:[2]},
-{n:61,q:"Why is the x86 architecture preferred for desktops and servers?",o:["It eliminates the need for cache memory by relying solely on main memory.","It prioritizes power efficiency and uses a simplified instruction set.","It is designed exclusively for embedded systems and mobile devices.","It supports a larger instruction set for complex operations and general-purpose tasks."],a:[3]},
-{n:62,q:"A traveling user looks to purchase a smartphone with a high tolerance for differing environments. This includes indoor and outdoor use.\n\nWhat ingress protection (IP) rating should the user look for when wanting to protect the device from solids as best as possible?",o:["IP57","IP58","IPX8","IP67"],a:[3]},
-{n:63,q:"A user reports that when plugging in the printer to the computer, the computer did not detect the printer. However, the printer worked as expected after the support technician replaced the cable. What kind of cable did the engineer replace?",o:["Fiber","Coaxial","Ethernet","USB"],a:[3]},
-{n:64,q:"What is a primary advantage of 5G Cellular Radio Internet Connections?",o:["Operates solely on the public-switched-telephone-network (PSTN)","Ultra-high speeds and low latency for real-time applications","Exclusive compatibility with 3G devices","Limited to text messaging and voice calls only"],a:[1]},
-{n:65,q:"A user started a brand-new Windows computer and received a \"boot device not found\" error. When the technician inspects it, what will they suspect the problem is?",o:["POST","GPT","Pinwheel","BSOD"],a:[1]},
-{n:66,q:"A recent network upgrade to 802.11n caused a few older laptops to no longer connect. The laptops only support 802.11a/b. What could be upgraded on the laptops to allow them to connect again?",o:["Processor","Hard drive","Keyboard","Wireless card"],a:[3]},
-{n:67,q:"You are tasked with setting up a client-side virtualization workstation to run multiple guest operating systems for software testing.\n\nThe host machine has a CPU without virtualization extensions enabled, 8 GB of RAM, and 500 GB of storage.\n\nWhich of the following actions should you take first to ensure optimal virtualization performance?",o:["Install a 64-bit hypervisor to support 64-bit guest OSs.","Enable Intel VT-x or AMD-V in the system firmware.","Increase the storage capacity to 1 TB.","Upgrade the system memory to 16 GB."],a:[1]},
-{n:68,q:"You are testing a printer that you just installed by using the operator panel on the printer to print a test page.\n\nLater, you use the printer properties on your computer to print a test page. Instead of a normal test page, you receive several pages with garbled characters on them.\n\nWhat is the MOST likely cause of the problem?",o:["Wrong toner cartridge","Wrong printer driver","Bad printer memory","A problem with the printer power supply or power cable"],a:[1]},
-{n:69,q:"Which layer of the TCP/IP protocol stack is responsible for assigning port numbers to network applications?",o:["Application Layer","Link Layer","Internet Layer","Transport Layer"],a:[3]},
-{n:70,q:"Users at an organization would like to have access to their work data when not connected to the internet. What type of service should IT configure for the users?",o:["File synchronization","Metered utilization","Shared resources","High availability"],a:[0]},
-{n:71,q:"Shortly after being repaired by the IT office, you notice that your company computer has been spontaneously shutting down after only a few minutes of use.\n\nWhat is the likely cause? (Select two.)",o:["The heat sink and fan were not installed correctly.","The CPU is bad.","The CPU is not supported by the BIOS.","Someone unplugged the computer without performing a proper shutdown first.","The power connector for the fan was not connected to the motherboard."],a:[0,4]},
-{n:72,q:"A marketing manager wants to keep a backup of their files on an external drive that is accessible everywhere they go. Which of the following would best suit that purpose?",o:["M.2","NAS","eSATA","SATA"],a:[2]},
-{n:73,q:"Multiple host servers exist on-premise and in the cloud for a manufacturing company. Users receive a warning that files are not saved during log-off when using a computer session hosted by these servers. What type of service does the manufacturing company use?",o:["SaaS","PaaS","DaaS","IaaS"],a:[2]},
-{n:74,q:"When troubleshooting a Windows system that displays a Blue Screen of Death (BSOD), which of the following steps should you take to understand the cause of the error?",o:["Reinstall the operating system to ensure all corrupted files are replaced.","Immediately restart the computer to see if the issue resolves itself.","Check the error code and message displayed on the BSOD to identify the specific problem.","Disconnect all peripheral devices and attempt to boot the system again."],a:[2]},
-{n:75,q:"With cloud computing, organizations can expand resources as needed. Services expand rapidly with virtualization through metered utilization using a paid cloud service provider, allowing access to increased resources. What are some of the other benefits the cloud provides? (Select all that apply.)",o:["Data control","Elasticity","Scalability","High availability"],a:[1,2,3]},
-{n:76,q:"When troubleshooting boot sector issues, which of the following steps is essential to ensure the system can successfully boot from the correct drive?",o:["Verify that the boot order in the UEFI/BIOS settings is correctly configured.","Inspect the power supply unit for any faults or issues.","Ensure that the system firmware is updated to the latest version.","Check if the keyboard is connected properly to avoid boot errors."],a:[0]},
-{n:77,q:"How does emulation affect the performance of x86/x64 software running on ARM-based devices?",o:["It requires no additional resources and runs the software natively.","It typically imposes a performance penalty due to additional computational overhead.","It prevents the software from running altogether.","It improves performance by optimizing software for ARM architecture."],a:[1]},
-{n:78,q:"What is a primary function of a Hardware Security Module (HSM)?",o:["To store cryptographic keys securely, requiring authentication to access them.","To enhance the speed of data processing on a computer.","To increase the storage capacity of a computer.","To improve the graphical performance of a computer."],a:[0]},
-{n:79,q:"A user is experiencing a paper jam in a printer that loads paper through friction. The user opens the printer up to try and find the part that will fix the problem. The user should check on which assembly part?",o:["Feed assembly","Drum assembly","Fuser assembly","Duplexing assembly"],a:[0]},
-{n:80,q:"Inkjet printers spray microscopic dots of ink with precise, controlled movement. Which of the following components carries the printhead back and forth during a print job?",o:["Rubber rollers","Stepper motor","Duplexing assembly","Carriage assembly"],a:[3]},
-{n:81,q:"What does full-duplex communication on a switch allow devices to do?",o:["Receive data faster than they can transmit it.","Transmit data to multiple devices at the same time.","Alternate between sending and receiving data.","Transmit and receive data simultaneously."],a:[3]},
-{n:82,q:"When users connect to the network, they use a basic hardware terminal to access a desktop hosted on a server. What structure is the user deploying?",o:["DaaS","IaaS","VDI","PaaS"],a:[2]},
-{n:83,q:"A user had a 6-year-old inkjet printer set up, but the cable connected to the laptop broke. What cable did the user use to connect the printer to the laptop?",o:["Serial interface","Inverter","Universal Serial Bus","Lightning"],a:[2]},
-{n:84,q:"A small industrial facility has an old dot-matrix printer. A support engineer replaced an older computer and needs to hook up the dot-matrix printer to it. However, it does not have the correct port. What interface does the old printer have?",o:["Serial interface","Universal Serial Bus","Lightning","Digitizer"],a:[0]},
-{n:85,q:"A user reports that their computer is experiencing intermittent freezing and slow performance, especially when accessing files stored on the hard disk drive (HDD). You run diagnostic software and find no issues with the operating system or software applications.\n\nThe HDD's SMART (Self-Monitoring, Analysis, and Reporting Technology) data shows several reallocated sectors.\n\nWhat does this information MOST likely indicate, and what should be your next step?",o:["The computer's RAM is faulty; run a memory diagnostic tool to confirm.","The HDD is fragmented; perform a disk defragmentation to improve performance.","The HDD is showing signs of physical wear; back up data immediately and replace the drive.","The operating system is corrupted; reinstall the OS to resolve the issue."],a:[2]},
-{n:86,q:"What format uses a system of mirrors that reflects the illuminated image of the object onto a lens that uses a prism to split the image into its component RGB colors?",o:["OCR","ADF","Flatbed scanner","SMB"],a:[2]},
-{n:87,q:"Which of the following is an example of data that can be synchronized between a mobile device and other devices?",o:["Screen Brightness Settings","Contacts","Installed Apps","Device Wallpaper"],a:[1]},
-{n:88,q:"A computer system in your office is emitting a burning smell and occasionally shuts down unexpectedly.\n\nWhat is the MOST likely cause of this issue, and what should you do to prevent further damage?",o:["The motherboard is damaged; replace it with a new one.","The monitor is malfunctioning; replace it with a new model.","The hard drive is failing; replace it immediately.","The power supply is overheating; shut down the system and inspect for dust-clogged vents."],a:[3]},
-{n:89,q:"A user reports that when they type, the letters a, d, and t get stuck and errantly enter multiples when pressed once. What should the support team replace to resolve the issue?",o:["Hard drive","Battery","Processor","Keyboard"],a:[3]},
-{n:90,q:"Your company needs to print a lot of high-quality black-and-white text documents. These documents need to be printed as quickly and inexpensively as possible. The printer must also have the capacity to perform duplex printing.\n\nWhich of the following printers BEST meets your company's printing requirements?",o:["Inkjet","Thermal","Dot matrix","Laser"],a:[3]}
-];
+  </header>
 
-let deck=[],idx=0,ok=0,bad=0,missed=[];
-const $=id=>document.getElementById(id);
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  <main>
+    <!-- HOME / MODE SELECTION VIEW -->
+    <section id="homeView" class="card">
+      <h1>Exam &amp; Study Simulator</h1>
+      <p class="subtitle">Questions are sampled randomly and weighted to match official CompTIA A+ 220-1201 domain exam objectives.</p>
 
-function start(){
-  $('results').classList.remove('show');
-  deck=shuffle(BANK.map(b=>{
-    const opts=shuffle(b.o.map((t,i)=>({t,c:b.a.includes(i)})));
-    return {n:b.n,q:b.q,opts,multi:b.a.length>1,need:b.a.length};
-  }));
-  idx=0;ok=0;bad=0;missed=[];
-  $('q-total').textContent=deck.length;
-  render();
-}
-function stats(){
-  $('q-num').textContent=Math.min(idx+1,deck.length);
-  $('s-ok').textContent=ok;$('s-bad').textContent=bad;
-  $('pf').style.width=(idx/deck.length*100)+'%';
-}
-function render(){
-  const box=$('quiz-container');box.innerHTML='';
-  if(idx>=deck.length){return finish();}
-  stats();
-  const d=deck[idx];
-  const wrap=document.createElement('div');wrap.className='quiz-question';
-  const head=document.createElement('div');
-  head.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:12px';
-  head.innerHTML='<span class="tag'+(d.multi?' multi':'')+'">'+(d.multi?'Select '+d.need:'Single answer')+'</span><span style="color:#94a3b8;font-size:.8rem">Q '+(idx+1)+' / '+deck.length+'</span>';
-  const qt=document.createElement('div');qt.className='quiz-q-text';qt.textContent=d.q;
-  const grid=document.createElement('div');grid.className='options-grid';
-  const fb=document.createElement('div');fb.className='feedback-box';
-  const next=document.createElement('button');next.className='fc-btn';
-  next.textContent=idx===deck.length-1?'See Results ▶':'Next Question ▶';
-  next.onclick=()=>{idx++;render();};
-  const submit=document.createElement('button');submit.className='fc-btn show';submit.textContent='Check Answer';
-  const picked=new Set();
-  const btns=d.opts.map((o,i)=>{
-    const b=document.createElement('button');b.className='opt-btn';b.textContent=o.t;
-    b.onclick=()=>{
-      if(!d.multi){picked.add(i);grade();return;}
-      if(picked.has(i)){picked.delete(i);b.classList.remove('picked');}
-      else{picked.add(i);b.classList.add('picked');}
+      <div class="mode-grid">
+        <!-- Practice Mode -->
+        <div class="mode-card">
+          <div>
+            <h2>Practice Mode</h2>
+            <p>Un-timed study session with instant answer verification after each question and domain performance analytics.</p>
+            <div class="count-selector" role="group" aria-label="Question count">
+              <button type="button" class="count-btn active" data-count="25" onclick="selectCount(25)">25 Questions</button>
+              <button type="button" class="count-btn" data-count="45" onclick="selectCount(45)">45 Questions</button>
+              <button type="button" class="count-btn" data-count="90" onclick="selectCount(90)">90 Questions</button>
+            </div>
+          </div>
+          <button id="startPracticeBtn" class="btn btn-primary" onclick="startSession('practice')" disabled>Start Practice Session</button>
+        </div>
+
+        <!-- Simulation Mode -->
+        <div class="mode-card">
+          <div>
+            <h2>Simulation Mode</h2>
+            <p>90-minute countdown timer with 90 weighted questions. Answers are graded upon completion with a full domain strength/weakness report.</p>
+          </div>
+          <button id="startSimBtn" class="btn btn-primary" onclick="startSession('simulation')" disabled>Start 90-Min Exam</button>
+        </div>
+      </div>
+
+      <div class="status-banner">
+        <span id="dbStatus">Loading question bank (<code>comptia-1201-questions-v2.json</code>)...</span>
+        <div class="file-fallback" id="manualUploadWrap">
+          <label for="jsonFileInput" style="font-size:0.8rem;">Or load local JSON:</label>
+          <input type="file" id="jsonFileInput" accept=".json" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE QUIZ VIEW -->
+    <section id="quizView" class="card hidden">
+      <div class="quiz-meta">
+        <span id="progressLabel">Question 1 of 25</span>
+        <span id="modeLabel">Practice Mode</span>
+        <span id="timerDisplay" class="timer hidden">90:00</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div id="domainTag" class="domain-tag">Domain 1.0 • Mobile Devices</div>
+      <div id="questionText" class="question-text"></div>
+      <div id="selectHint" class="select-hint"></div>
+
+      <div id="optionsList" class="options-list"></div>
+
+      <div id="feedbackBox" class="feedback-box"></div>
+
+      <div class="nav-row">
+        <button id="prevBtn" class="btn btn-secondary" onclick="prevQuestion()">Previous</button>
+        <div style="display:flex; gap:0.6rem;">
+          <button id="checkBtn" class="btn btn-secondary hidden" onclick="checkPracticeAnswer()">Check Answer</button>
+          <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS / ANALYTICS VIEW -->
+    <section id="resultsView" class="card hidden">
+      <div class="score-hero">
+        <div>
+          <div id="resultTitle" style="font-size:0.9rem; color:var(--muted); font-weight:600;">Session Complete</div>
+          <div id="scoreBig" class="score-big">0%</div>
+          <div id="scoreSub" style="color:var(--muted); font-size:0.92rem;">0 of 0 correct</div>
+        </div>
+        <div style="display:flex; gap:0.6rem;">
+          <button class="btn btn-secondary" onclick="toggleReview()">Review Questions</button>
+          <button class="btn btn-primary" style="width:auto;" onclick="returnHome()">New Session</button>
+        </div>
+      </div>
+
+      <h2>Domain Strengths &amp; Weaknesses</h2>
+      <p class="subtitle" style="margin-bottom:1rem;">Domains below 75% are flagged as priority study areas; 85%+ indicates strong readiness.</p>
+      <div id="domainBreakdown" class="domain-breakdown"></div>
+
+      <div id="reviewSection" class="hidden">
+        <h2>Question Review</h2>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Where the Return button goes. Change this if your main page is elsewhere.
+    const RETURN_URL = "../";
+    document.getElementById("returnLink").href = RETURN_URL;
+
+    // Official CompTIA A+ 220-1201 domain weights
+    const DOMAIN_META = {
+      "1.0": { name: "Mobile Devices", weight: 0.13 },
+      "2.0": { name: "Networking", weight: 0.23 },
+      "3.0": { name: "Hardware", weight: 0.25 },
+      "4.0": { name: "Virtualization and Cloud Computing", weight: 0.11 },
+      "5.0": { name: "Hardware and Network Troubleshooting", weight: 0.28 }
     };
-    grid.appendChild(b);return b;
-  });
-  function grade(){
-    btns.forEach((b,i)=>{
-      b.disabled=true;b.classList.remove('picked');
-      if(d.opts[i].c)b.classList.add('correct');
-      else if(picked.has(i))b.classList.add('wrong');
+
+    let questionBank = null;
+    let selectedPracticeCount = 25;
+    let session = null;
+    let timerInterval = null;
+
+    // Auto-load JSON from the same GitHub Pages directory
+    window.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const res = await fetch("./comptia-1201-questions-v2.json");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        initBank(data);
+      } catch (err) {
+        document.getElementById("dbStatus").innerHTML =
+          'Could not auto-fetch <code>comptia-1201-questions-v2.json</code> (expected if opened locally via <code>file://</code>). Select the JSON file manually:';
+      }
     });
-    const right=d.opts.every((o,i)=>o.c===picked.has(i));
-    if(right){ok++;fb.className='feedback-box show correct-fb';fb.innerHTML='✅ <strong>Correct!</strong>';}
-    else{
-      bad++;missed.push(d);
-      fb.className='feedback-box show wrong-fb';
-      fb.innerHTML='❌ <strong>Not quite.</strong> Correct: <em></em>';
-      fb.querySelector('em').textContent=d.opts.filter(o=>o.c).map(o=>o.t).join(' | ');
-    }
-    submit.classList.remove('show');next.classList.add('show');stats();
-  }
-  submit.onclick=()=>{if(!picked.size){return;}grade();};
-  wrap.append(head,qt,grid,fb);
-  if(d.multi)wrap.appendChild(submit);
-  wrap.appendChild(next);
-  box.appendChild(wrap);
-}
-function finish(){
-  $('quiz-container').innerHTML='';
-  idx=deck.length;$('pf').style.width='100%';
-  const pct=Math.round(ok/deck.length*100);
-  $('pct').textContent=pct+'%';$('r-ok').textContent=ok;$('r-bad').textContent=bad;
-  $('msg').textContent=pct>=90?'🏆 Outstanding! Exam-ready.':pct>=75?'💪 Solid work. A few more rounds.':pct>=60?'📚 Good effort. Drill the ones you missed.':'🔄 Keep going. Repetition is the path to mastery.';
-  const r=$('review');r.innerHTML='';
-  missed.forEach(d=>{
-    const e=document.createElement('div');
-    e.innerHTML='<strong></strong><br><span style="color:#86efac"></span>';
-    e.querySelector('strong').textContent='Q'+d.n+': '+d.q.split('\n')[0].slice(0,140);
-    e.querySelector('span').textContent='Key: '+d.opts.filter(o=>o.c).map(o=>o.t).join(' | ');
-    r.appendChild(e);
-  });
-  $('results').classList.add('show');
-}
-/* ===== Added: 3 new questions (n:1-3), Study/Exam mode toggle, 90-minute timer, progress bar ===== */
-BANK.unshift(
-{n:1,q:"A user's email client must retrieve messages from a mail server using IMAP over an encrypted connection.\n\nWhich port should the technician allow through the firewall?",o:["110","143","993","995"],a:[2]},
-{n:2,q:"A user reports that a laptop screen appears almost black, but an image is faintly visible when a flashlight is held close to the display. An external monitor connected to the laptop works normally.\n\nWhich component has MOST likely failed?",o:["Discrete GPU","Display backlight or inverter","System memory","Display driver"],a:[1]},
-{n:3,q:"A workstation can successfully ping 8.8.8.8 but cannot open websites by name.\n\nWhat should the technician check FIRST?",o:["Default gateway address","DNS server settings","NIC driver version","Subnet mask"],a:[1]}
-);
-(function(){
-const css=`
-.mode-bar{display:flex;justify-content:center;gap:10px;margin:0 0 20px}
-.mode-btn{padding:9px 20px;border-radius:20px;border:1px solid var(--border-color);background:var(--bg-color);color:var(--text-muted);font-weight:700;cursor:pointer;font-size:.9rem}
-.mode-btn.on{background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:#0f172a;border-color:transparent}
-.exam-bar{position:sticky;top:0;z-index:10;max-width:700px;margin:0 auto 16px;padding:12px 16px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.exam-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600}
-.ex-timer{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent-blue)}
-.ex-timer.warn{color:#fbbf24}.ex-timer.danger{color:var(--error-red);animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.55}}
-.ex-track{background:var(--bg-color);border-radius:8px;height:10px;overflow:hidden}
-.ex-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple));transition:width .3s}
-.ex-counts{margin-top:6px;font-size:.8rem;color:var(--text-muted);text-align:center}
-.flag-btn{background:transparent;border:1px solid var(--border-color);color:var(--text-muted);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:.8rem}
-.flag-btn.on{border-color:#fbbf24;color:#fbbf24}
-.nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
-.nav-row .fc-btn{display:block;margin:0}
-.fc-btn:disabled{opacity:.4;cursor:default}
-.btn-alt{background:rgba(255,255,255,.08);color:var(--text-main);border:1px solid var(--border-color)}
-.nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin:14px 0}
-.nb{padding:10px 0;border-radius:6px;border:1px solid var(--border-color);background:#334155;color:var(--text-main);cursor:pointer;font-weight:700}
-.nb.ans{background:rgba(34,197,94,.25);border-color:var(--success-green)}
-.nb.flg{border-color:#fbbf24;box-shadow:inset 0 0 0 2px #fbbf24}
-`;
-const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-document.querySelector('p.subtitle').insertAdjacentHTML('afterend','<div class="mode-bar"><button class="mode-btn on" id="btn-study" onclick="setMode(\'study\')">📖 Study Mode</button><button class="mode-btn" id="btn-exam" onclick="setMode(\'exam\')">⏱️ Exam Mode (90 min)</button></div>');
-document.querySelector('.progress-wrap').insertAdjacentHTML('afterend','<div class="exam-bar" id="exam-bar" style="display:none"><div class="exam-top"><span class="ex-timer" id="ex-timer">90:00</span><span id="ex-pos"></span></div><div class="ex-track"><div class="ex-fill" id="ex-fill"></div></div><div class="ex-counts" id="ex-counts"></div></div>');
-})();
 
-let ex={deck:[],ans:[],flag:[],i:0,left:5400,t:null,done:false,review:false,timeUp:false};
-function fmt(s){const m=Math.floor(s/60),r=s%60;return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');}
-function setMode(m){
-  clearInterval(ex.t);
-  $('btn-study').classList.toggle('on',m==='study');$('btn-exam').classList.toggle('on',m==='exam');
-  const s=m==='study';
-  $('scoreboard').style.display=s?'':'none';
-  document.querySelector('.progress-wrap').style.display=s?'':'none';
-  $('exam-bar').style.display=s?'none':'block';
-  $('results').classList.remove('show');
-  if(s)start();else startExam();
-}
-function startExam(){
-  clearInterval(ex.t);
-  const d=shuffle(BANK.map(b=>({n:b.n,q:b.q,opts:shuffle(b.o.map((t,i)=>({t,c:b.a.includes(i)}))),multi:b.a.length>1,need:b.a.length})));
-  ex={deck:d,ans:d.map(()=>new Set()),flag:d.map(()=>false),i:0,left:5400,t:null,done:false,review:false,timeUp:false};
-  ex.t=setInterval(tick,1000);
-  renderExam();
-}
-function tick(){ex.left--;updateBar();if(ex.left<=0){ex.timeUp=true;submitExam();}}
-function updateBar(){
-  const n=ex.deck.length,ans=ex.ans.filter(s=>s.size>0).length,fl=ex.flag.filter(Boolean).length;
-  const t=$('ex-timer');t.textContent=fmt(Math.max(ex.left,0));
-  t.className='ex-timer'+(ex.done?'':(ex.left<=300?' danger':ex.left<=900?' warn':''));
-  $('ex-pos').textContent=ex.done?'Exam complete':ex.review?'Review screen':'Question '+(ex.i+1)+' of '+n;
-  $('ex-counts').textContent='Answered '+ans+' · Unanswered '+(n-ans)+' · Flagged '+fl;
-  $('ex-fill').style.width=(ans/n*100)+'%';
-}
-function renderExam(){
-  const box=$('quiz-container');box.innerHTML='';updateBar();
-  if(ex.done)return renderExamResults(box);
-  if(ex.review)return renderReview(box);
-  const n=ex.deck.length,d=ex.deck[ex.i],sel=ex.ans[ex.i];
-  const wrap=document.createElement('div');wrap.className='quiz-question';
-  const head=document.createElement('div');
-  head.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:12px';
-  head.innerHTML='<span class="tag'+(d.multi?' multi':'')+'">'+(d.multi?'Select '+d.need:'Single answer')+'</span>';
-  const fl=document.createElement('button');fl.className='flag-btn'+(ex.flag[ex.i]?' on':'');
-  fl.textContent=ex.flag[ex.i]?'🚩 Flagged':'⚑ Flag for review';
-  fl.onclick=()=>{ex.flag[ex.i]=!ex.flag[ex.i];renderExam();};
-  head.appendChild(fl);
-  const qt=document.createElement('div');qt.className='quiz-q-text';qt.textContent=d.q;
-  const grid=document.createElement('div');grid.className='options-grid';
-  d.opts.forEach((o,k)=>{
-    const b=document.createElement('button');b.className='opt-btn'+(sel.has(k)?' picked':'');b.textContent=o.t;
-    b.onclick=()=>{
-      if(d.multi){if(sel.has(k))sel.delete(k);else sel.add(k);}
-      else{sel.clear();sel.add(k);}
-      renderExam();
-    };
-    grid.appendChild(b);
-  });
-  const nav=document.createElement('div');nav.className='nav-row';
-  const prev=document.createElement('button');prev.className='fc-btn btn-alt';prev.textContent='◀ Previous';prev.disabled=ex.i===0;
-  prev.onclick=()=>{ex.i--;renderExam();};
-  const rv=document.createElement('button');rv.className='fc-btn btn-alt';rv.textContent='📋 Review screen';
-  rv.onclick=()=>{ex.review=true;renderExam();};
-  const nx=document.createElement('button');nx.className='fc-btn';
-  if(ex.i<n-1){nx.textContent='Next ▶';nx.onclick=()=>{ex.i++;renderExam();};}
-  else{nx.textContent='Review &amp; Submit ▶'.replace('&amp;','&');nx.onclick=()=>{ex.review=true;renderExam();};}
-  nav.append(prev,rv,nx);
-  wrap.append(head,qt,grid,nav);box.appendChild(wrap);
-}
-function renderReview(box){
-  const w=document.createElement('div');w.className='quiz-question';
-  const h=document.createElement('div');h.className='quiz-q-text';
-  h.textContent='Review screen. Tap a number to jump to that question. Green = answered, gold outline = flagged, grey = unanswered.';
-  const g=document.createElement('div');g.className='nav-grid';
-  ex.deck.forEach((d,k)=>{
-    const b=document.createElement('button');b.className='nb'+(ex.ans[k].size?' ans':'')+(ex.flag[k]?' flg':'');
-    b.textContent=k+1;b.onclick=()=>{ex.review=false;ex.i=k;renderExam();};g.appendChild(b);
-  });
-  const row=document.createElement('div');row.className='nav-row';
-  const back=document.createElement('button');back.className='fc-btn btn-alt';back.textContent='◀ Back to exam';
-  back.onclick=()=>{ex.review=false;renderExam();};
-  const sub=document.createElement('button');sub.className='fc-btn';sub.textContent='Submit Exam';
-  let armed=false;
-  sub.onclick=()=>{
-    const un=ex.ans.filter(s=>!s.size).length;
-    if(un&&!armed){armed=true;sub.textContent='⚠ '+un+' unanswered. Click again to submit';return;}
-    submitExam();
-  };
-  row.append(back,sub);w.append(h,g,row);box.appendChild(w);
-}
-function submitExam(){
-  clearInterval(ex.t);ex.done=true;ex.review=false;ex.used=5400-Math.max(ex.left,0);
-  renderExam();
-}
-function renderExamResults(box){
-  let right=0,skipped=0;const wrong=[];
-  ex.deck.forEach((d,k)=>{
-    const sel=ex.ans[k];
-    if(!sel.size)skipped++;
-    if(d.opts.every((o,i)=>o.c===sel.has(i)))right++;else wrong.push({d,sel});
-  });
-  const n=ex.deck.length,pct=Math.round(right/n*100);
-  const p=document.createElement('div');p.className='results-panel show';
-  p.innerHTML='<div class="results-score"></div><div class="results-label"></div><div class="results-breakdown"><div><div class="rb-num green"></div><div class="rb-lbl">Correct</div></div><div><div class="rb-num red"></div><div class="rb-lbl">Incorrect</div></div><div><div class="rb-num"></div><div class="rb-lbl">Unanswered</div></div></div><div class="msg" style="margin-bottom:12px"></div><div class="review"></div><div class="nav-row" style="justify-content:center"></div>';
-  p.querySelector('.results-score').textContent=pct+'%';
-  p.querySelector('.results-label').textContent=(ex.timeUp?'Time expired. Exam auto-submitted.':'Exam submitted')+' | Time used: '+fmt(ex.used);
-  const nums=p.querySelectorAll('.rb-num');nums[0].textContent=right;nums[1].textContent=n-right;nums[2].textContent=skipped;
-  p.querySelector('.msg').textContent=pct>=90?'🏆 Outstanding. Exam-ready.':pct>=75?'💪 Solid. A few more rounds.':pct>=60?'📚 Good effort. Drill the misses.':'🔄 Keep going. Repetition builds mastery.';
-  const r=p.querySelector('.review');
-  wrong.forEach(({d,sel})=>{
-    const e=document.createElement('div');e.innerHTML='<strong></strong><br><span style="color:#fca5a5"></span><br><span style="color:#86efac"></span>';
-    e.querySelector('strong').textContent='Q'+d.n+': '+d.q.split('\n')[0].slice(0,140);
-    const sp=e.querySelectorAll('span');
-    sp[0].textContent='Your answer: '+(sel.size?d.opts.filter((o,i)=>sel.has(i)).map(o=>o.t).join(' | '):'(no answer)');
-    sp[1].textContent='Key: '+d.opts.filter(o=>o.c).map(o=>o.t).join(' | ');
-    r.appendChild(e);
-  });
-  const again=document.createElement('button');again.className='fc-btn btn-shuffle show';again.style.display='block';again.textContent='🔄 New exam attempt';again.onclick=startExam;
-  const st=document.createElement('button');st.className='fc-btn btn-alt';st.style.display='block';st.textContent='📖 Back to Study Mode';st.onclick=()=>setMode('study');
-  p.querySelector('.nav-row').append(again,st);
-  box.appendChild(p);
-}
-start();
-</script>
+    // Manual JSON file upload fallback for local offline testing
+    document.getElementById("jsonFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const data = JSON.parse(evt.target.result);
+          initBank(data);
+        } catch (err) {
+          alert("Invalid JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    function initBank(data) {
+      questionBank = data;
+      const total = data.questions ? data.questions.length : 0;
+      document.getElementById("dbStatus").textContent = `Loaded ${total.toLocaleString()} verified questions across 5 domains.`;
+      document.getElementById("startPracticeBtn").disabled = false;
+      document.getElementById("startSimBtn").disabled = false;
+    }
+
+    function selectCount(count) {
+      selectedPracticeCount = count;
+      document.querySelectorAll(".count-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.count) === count);
+      });
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Proportional weighted sampling across domains using largest-remainder method
+    function sampleWeightedQuestions(totalCount) {
+      const byDomain = questionBank.questions_by_domain || {};
+      const domainIds = Object.keys(DOMAIN_META);
+
+      const exactQuotas = domainIds.map((id) => {
+        const raw = totalCount * DOMAIN_META[id].weight;
+        return {
+          id,
+          floor: Math.floor(raw),
+          remainder: raw - Math.floor(raw)
+        };
+      });
+
+      let allocated = exactQuotas.reduce((sum, d) => sum + d.floor, 0);
+      let remaining = totalCount - allocated;
+
+      const sortedByRem = [...exactQuotas].sort((a, b) => b.remainder - a.remainder);
+      for (let i = 0; i < remaining; i++) {
+        sortedByRem[i % sortedByRem.length].floor += 1;
+      }
+
+      let chosen = [];
+      exactQuotas.forEach((d) => {
+        const pool = byDomain[d.id] || questionBank.questions.filter((q) => q.domain_id === d.id);
+        const picked = shuffle(pool).slice(0, Math.min(d.floor, pool.length));
+        chosen = chosen.concat(picked);
+      });
+
+      return shuffle(chosen);
+    }
+
+    function startSession(mode) {
+      if (!questionBank) return;
+      const count = mode === "simulation" ? 90 : selectedPracticeCount;
+      const questions = sampleWeightedQuestions(count);
+
+      session = {
+        mode,
+        questions,
+        currentIndex: 0,
+        userAnswers: questions.map(() => []),
+        checked: questions.map(() => false),
+        secondsRemaining: mode === "simulation" ? 90 * 60 : null
+      };
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("resultsView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      document.getElementById("homeBtn").classList.remove("hidden");
+
+      const timerEl = document.getElementById("timerDisplay");
+      if (mode === "simulation") {
+        document.getElementById("modeLabel").textContent = "Simulation Mode (90m)";
+        timerEl.classList.remove("hidden");
+        updateTimerDisplay();
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          session.secondsRemaining--;
+          updateTimerDisplay();
+          if (session.secondsRemaining <= 0) {
+            clearInterval(timerInterval);
+            finishSession(true);
+          }
+        }, 1000);
+      } else {
+        document.getElementById("modeLabel").textContent = `Practice Mode (${count} Qs)`;
+        timerEl.classList.add("hidden");
+        clearInterval(timerInterval);
+      }
+
+      renderQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const timerEl = document.getElementById("timerDisplay");
+      const s = Math.max(0, session.secondsRemaining);
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      timerEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      timerEl.classList.toggle("low", s <= 300);
+    }
+
+    function getRequiredSelectionCount(q) {
+      if (typeof q.select_count === "number") return q.select_count;
+      return q.answer ? q.answer.length : 1;
+    }
+
+    function renderQuestion() {
+      const idx = session.currentIndex;
+      const total = session.questions.length;
+      const q = session.questions[idx];
+      const userSel = session.userAnswers[idx];
+      const isChecked = session.checked[idx];
+      const reqCount = getRequiredSelectionCount(q);
+
+      document.getElementById("progressLabel").textContent = `Question ${idx + 1} of ${total}`;
+      const pct = ((idx + 1) / total) * 100;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      document.getElementById("domainTag").textContent = `Domain ${q.domain_id} • ${q.domain}`;
+      document.getElementById("questionText").textContent = q.question;
+
+      if (q.type === "multiple_choice") {
+        document.getElementById("selectHint").textContent =
+          q.select_count ? `Select ${q.select_count} options` : "Select all that apply";
+      } else {
+        document.getElementById("selectHint").textContent = "Select 1 option";
+      }
+
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = "";
+
+      Object.entries(q.options).forEach(([letter, text]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-item";
+        if (userSel.includes(letter)) btn.classList.add("selected");
+
+        if (session.mode === "practice" && isChecked) {
+          btn.classList.add("locked");
+          const isCorrectOpt = q.answer.includes(letter);
+          const isChosen = userSel.includes(letter);
+          if (isCorrectOpt) btn.classList.add("correct");
+          else if (isChosen && !isCorrectOpt) btn.classList.add("incorrect");
+        }
+
+        btn.innerHTML = `<span class="option-key">${letter}</span><span>${escapeHtml(text)}</span>`;
+        btn.onclick = () => toggleOption(letter, reqCount);
+        optionsList.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.className = "feedback-box";
+      feedbackBox.textContent = "";
+
+      if (session.mode === "practice" && isChecked) {
+        const correct = arraysEqual(userSel, q.answer);
+        feedbackBox.classList.add(correct ? "correct" : "incorrect");
+        feedbackBox.textContent = correct
+          ? `Correct! Answer: ${q.answer.join(", ")}`
+          : `Incorrect. Correct answer: ${q.answer.join(", ")}`;
+      }
+
+      document.getElementById("prevBtn").disabled = idx === 0;
+
+      const checkBtn = document.getElementById("checkBtn");
+      if (session.mode === "practice" && !isChecked) {
+        checkBtn.classList.remove("hidden");
+        checkBtn.disabled = userSel.length === 0;
+      } else {
+        checkBtn.classList.add("hidden");
+      }
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = idx === total - 1 ? "Finish & View Results" : "Next";
+    }
+
+    function toggleOption(letter, reqCount) {
+      const idx = session.currentIndex;
+      if (session.mode === "practice" && session.checked[idx]) return;
+
+      const q = session.questions[idx];
+      let sel = [...session.userAnswers[idx]];
+
+      if (q.type === "single_choice") {
+        sel = [letter];
+      } else {
+        if (sel.includes(letter)) {
+          sel = sel.filter((l) => l !== letter);
+        } else {
+          if (q.select_count && sel.length >= q.select_count) {
+            sel.shift();
+          }
+          sel.push(letter);
+        }
+      }
+
+      session.userAnswers[idx] = sel.sort();
+      renderQuestion();
+    }
+
+    function checkPracticeAnswer() {
+      const idx = session.currentIndex;
+      if (session.userAnswers[idx].length === 0) return;
+      session.checked[idx] = true;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        renderQuestion();
+      } else {
+        finishSession(false);
+      }
+    }
+
+    function arraysEqual(a, b) {
+      if (!a || !b || a.length !== b.length) return false;
+      const sa = [...a].sort();
+      const sb = [...b].sort();
+      return sa.every((val, i) => val === sb[i]);
+    }
+
+    function finishSession(timedOut) {
+      clearInterval(timerInterval);
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultsView").classList.remove("hidden");
+      document.getElementById("reviewSection").classList.add("hidden");
+
+      const total = session.questions.length;
+      let correctCount = 0;
+
+      const domainStats = {};
+      Object.keys(DOMAIN_META).forEach((id) => {
+        domainStats[id] = { name: DOMAIN_META[id].name, correct: 0, total: 0 };
+      });
+
+      session.questions.forEach((q, i) => {
+        const isCorrect = arraysEqual(session.userAnswers[i], q.answer);
+        if (isCorrect) correctCount++;
+        if (!domainStats[q.domain_id]) {
+          domainStats[q.domain_id] = { name: q.domain, correct: 0, total: 0 };
+        }
+        domainStats[q.domain_id].total++;
+        if (isCorrect) domainStats[q.domain_id].correct++;
+      });
+
+      const pct = Math.round((correctCount / total) * 100);
+      document.getElementById("resultTitle").textContent = timedOut
+        ? "Time Expired — Simulation Complete"
+        : session.mode === "simulation"
+        ? "Simulation Complete"
+        : "Practice Session Complete";
+      document.getElementById("scoreBig").textContent = `${pct}%`;
+      document.getElementById("scoreSub").textContent = `${correctCount} of ${total} questions answered correctly`;
+
+      const breakdownEl = document.getElementById("domainBreakdown");
+      breakdownEl.innerHTML = "";
+
+      const sortedDomains = Object.entries(domainStats)
+        .filter(([, st]) => st.total > 0)
+        .map(([id, st]) => ({
+          id,
+          name: st.name,
+          correct: st.correct,
+          total: st.total,
+          pct: Math.round((st.correct / st.total) * 100)
+        }))
+        .sort((a, b) => a.pct - b.pct);
+
+      sortedDomains.forEach((d) => {
+        let label = "Strength";
+        let pillClass = "pill-strong";
+        let barColor = "var(--success)";
+
+        if (d.pct < 75) {
+          label = "Weakness — Focus Area";
+          pillClass = "pill-weak";
+          barColor = "var(--danger)";
+        } else if (d.pct < 85) {
+          label = "Moderate";
+          pillClass = "pill-moderate";
+          barColor = "var(--warning)";
+        }
+
+        const row = document.createElement("div");
+        row.className = "domain-row";
+        row.innerHTML = `
+          <div class="domain-row-top">
+            <span class="domain-name">Domain ${d.id}: ${d.name}</span>
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+              <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">${d.correct}/${d.total} (${d.pct}%)</span>
+              <span class="strength-pill ${pillClass}">${label}</span>
+            </div>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${d.pct}%; background:${barColor};"></div>
+          </div>
+        `;
+        breakdownEl.appendChild(row);
+      });
+
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+      session.questions.forEach((q, i) => {
+        const userSel = session.userAnswers[i];
+        const isCorrect = arraysEqual(userSel, q.answer);
+        const card = document.createElement("div");
+        card.className = `review-card ${isCorrect ? "is-correct" : "is-wrong"}`;
+        const userText = userSel.length ? userSel.map((k) => `${k}: ${q.options[k]}`).join(" | ") : "Unanswered";
+        const ansText = q.answer.map((k) => `${k}: ${q.options[k]}`).join(" | ");
+
+        card.innerHTML = `
+          <div style="font-size:0.78rem; font-weight:600; color:var(--muted); margin-bottom:0.3rem;">
+            Q${i + 1} • Domain ${q.domain_id} (${q.domain}) • ${isCorrect ? "Correct" : "Incorrect"}
+          </div>
+          <div style="font-weight:600; margin-bottom:0.5rem;">${escapeHtml(q.question)}</div>
+          <div style="color:${isCorrect ? "var(--success)" : "var(--danger)"}; margin-bottom:0.2rem;">
+            <strong>Your answer:</strong> ${escapeHtml(userText)}
+          </div>
+          ${!isCorrect ? `<div style="color:var(--success);"><strong>Correct answer:</strong> ${escapeHtml(ansText)}</div>` : ""}
+        `;
+        reviewList.appendChild(card);
+      });
+    }
+
+    function toggleReview() {
+      const el = document.getElementById("reviewSection");
+      el.classList.toggle("hidden");
+    }
+
+    function returnHome() {
+      clearInterval(timerInterval);
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultsView").classList.add("hidden");
+      document.getElementById("homeBtn").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
 </body>
 </html>
