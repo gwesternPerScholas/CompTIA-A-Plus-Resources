@@ -57,6 +57,15 @@ input[type=range]{width:100%;accent-color:var(--accent-blue);}
 .flag.cls{color:var(--accent-amber);border-color:var(--accent-amber);background:rgba(245,158,11,.12);}
 .flag.hint{color:var(--text-muted);border-color:var(--border-color);background:rgba(255,255,255,.04);font-weight:500;}
 .classnote{background:rgba(56,189,248,0.08);border:1px solid var(--accent-blue);border-radius:10px;padding:12px 16px;line-height:1.6;margin-bottom:20px;font-size:.95rem;}
+.sn-sum{color:var(--text-muted);margin:0 0 10px;}
+.sn-toggle{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--text-main);font-size:.95rem;}
+.sn-note{color:#fcd34d;font-size:.85rem;margin:0 0 10px;}
+.tbl-wrap{overflow-x:auto;}
+table.sn{width:100%;border-collapse:collapse;border:4px solid #002855;font-family:monospace;font-size:.95rem;}
+table.sn th{background:#0062A3;color:#F7DD63;padding:8px;text-align:left;}
+table.sn td{background:#002855;color:#fff;padding:7px 8px;}
+table.sn tr.me td{background:#6b4a00;font-weight:700;}
+table.sn tr.gap td{text-align:center;color:#94a3b8;font-style:italic;}
 @media(max-width:600px){.results{grid-template-columns:1fr;}.bits{font-size:1.05rem;gap:8px;}.container{padding:1.2rem;}.ip-input{width:100%;box-sizing:border-box;}}
 </style>
 </head>
@@ -112,7 +121,15 @@ input[type=range]{width:100%;accent-color:var(--accent-blue);}
     <div class="res"><div class="l">First Usable</div><div class="v" id="r-first"></div></div>
     <div class="res"><div class="l">Last Usable</div><div class="v" id="r-last"></div></div>
     <div class="res"><div class="l">Total Addresses (2<sup>h</sup>)</div><div class="v" id="r-total"></div></div>
-    <div class="res hl-host"><div class="l">Usable Hosts (2<sup>h</sup> &minus; 2)</div><div class="v" id="r-usable"></div></div>
+    <div class="res hl-host"><div class="l"><strong>Usable Hosts per Subnet (2<sup>h</sup> &minus; 2)</strong></div><div class="v" id="r-usable"></div></div>
+  </div>
+
+  <h3>Subnet Ranges</h3>
+  <div class="panel">
+    <div class="sn-sum" id="sn-sum"></div>
+    <label class="sn-toggle"><input type="checkbox" id="sn-all"> Show all subnets (up to 1,024 rows)</label>
+    <div class="sn-note" id="sn-note"></div>
+    <div class="tbl-wrap" id="sn-table"></div>
   </div>
 
   <h3>What changed and why</h3>
@@ -137,6 +154,8 @@ input[type=range]{width:100%;accent-color:var(--accent-blue);}
 (function () {
   var ipEl = document.getElementById('ip-input');
   var slider = document.getElementById('cidr-slider');
+  var allEl = document.getElementById('sn-all');
+  var CAP = 8, FULL_MAX = 1024;
   var prev = null;
 
   function parseIP(s) {
@@ -179,23 +198,87 @@ input[type=range]{width:100%;accent-color:var(--accent-blue);}
     return { type: type, label: label, cls: cl, k: k };
   }
 
-  function classNote(info, p) {
+  function classNote(info, p, usable) {
     var k = info.k, html = '';
+    var perSub = '<strong>' + fmt(usable) + ' usable hosts per subnet</strong>';
     if (k.c === 'D' || k.c === 'E' || k.c === '-') {
       return '<strong>' + info.cls + '</strong> has no default mask because these addresses are not assigned to ordinary hosts. A host-style subnet mask does not really apply here.';
     }
     var defMask = toDotted(maskFor(k.def));
     html = '<strong>' + info.cls + '</strong> default mask is <code>/' + k.def + '</code> (<code>' + defMask + '</code>). ';
     if (p === k.def) {
-      html += 'You are using <code>/' + p + '</code>, which matches the default, so this is a classful network with no subnetting.';
+      html += 'You are using <code>/' + p + '</code>, which matches the default, so this is a classful network with no subnetting: ' + perSub + '.';
     } else if (p > k.def) {
-      html += 'You are using <code>/' + p + '</code>, so this network is <strong>subnetted</strong>: <strong>' + (p - k.def) + '</strong> host bit' + ((p - k.def) > 1 ? 's were' : ' was') + ' borrowed, creating <strong>' + Math.pow(2, p - k.def) + '</strong> subnets from the original classful network.';
+      html += 'You are using <code>/' + p + '</code>, so this network is <strong>subnetted</strong>: <strong>' + (p - k.def) + '</strong> host bit' + ((p - k.def) > 1 ? 's were' : ' was') + ' borrowed, creating <strong>' + fmt(Math.pow(2, p - k.def)) + '</strong> subnets from the original classful network, each with ' + perSub + '.';
     } else {
-      html += 'You are using <code>/' + p + '</code>, which is shorter than the default. That combines several classful networks into one larger block (supernetting, a CIDR idea you will see more in Network+).';
+      html += 'You are using <code>/' + p + '</code>, which is shorter than the default. That combines several classful networks into one larger block (supernetting, a CIDR idea you will see more in Network+), giving ' + perSub + '.';
     }
     return html;
   }
 
+  /* ---------- Subnet table ---------- */
+  function subnetInfo(ip, p, k) {
+    if (k.def === null) return null;
+    var size = Math.pow(2, 32 - p);
+    if (p <= k.def) return { count: 1, size: size, base: (ip & maskFor(p)) >>> 0, idx: 0, sup: p < k.def };
+    var base = (ip & maskFor(k.def)) >>> 0;
+    return { count: Math.pow(2, p - k.def), size: size, base: base, idx: Math.floor((ip - base) / size), sup: false };
+  }
+
+  function pickRows(sn, showAll) {
+    var n = sn.count, i, pick = [], capped = false;
+    if (showAll && n > FULL_MAX) capped = true;
+    if ((showAll && !capped) || n <= CAP) {
+      for (i = 0; i < n; i++) pick.push(i);
+      return { rows: pick, capped: capped };
+    }
+    var set = {}; set[0] = 1; set[n - 1] = 1; set[sn.idx] = 1;
+    var order = [sn.idx - 1, sn.idx + 1, sn.idx - 2, sn.idx + 2];
+    for (i = 1; i < CAP; i++) { order.push(i); order.push(n - 1 - i); }
+    var count = Object.keys(set).length;
+    for (i = 0; i < order.length && count < CAP; i++) {
+      var v = order[i];
+      if (v >= 0 && v < n && !set[v]) { set[v] = 1; count++; }
+    }
+    pick = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+    return { rows: pick, capped: capped };
+  }
+
+  function renderSubnets(ip, p, info, sn) {
+    var sum = document.getElementById('sn-sum'), note = document.getElementById('sn-note'), tbl = document.getElementById('sn-table');
+    note.textContent = '';
+    if (!sn) {
+      sum.textContent = '';
+      tbl.innerHTML = '<div class="classnote" style="margin:0">' + info.cls + ' addresses have no host or subnet structure, so there is no subnet table.</div>';
+      return;
+    }
+    var usable = Math.max(0, sn.size - 2);
+    var parentTotal = sn.count * sn.size;
+    sum.innerHTML = sn.sup
+      ? '1 supernet block, ' + fmt(sn.size) + ' addresses (' + fmt(usable) + ' usable)'
+      : fmt(sn.count) + ' subnet' + (sn.count > 1 ? 's' : '') + ' &times; ' + fmt(usable) + ' usable hosts, ' + fmt(parentTotal) + ' addresses in the parent network';
+    if (info.type === 'loop') note.textContent = 'Warning: 127.x.x.x is loopback and is not used on a real network.';
+    if (p === 0) note.textContent = 'Warning: /0 covers the entire IPv4 space.';
+
+    var sel = pickRows(sn, allEl.checked);
+    if (sel.capped) note.textContent = fmt(sn.count) + ' subnets exceeds the ' + fmt(FULL_MAX) + '-row limit, so the 8-row view is shown.';
+    var rows = sel.capped ? pickRows(sn, false).rows : sel.rows;
+
+    var h = '<table class="sn"><thead><tr><th>#</th><th>Network ID</th><th>First Usable</th><th>Last Usable</th><th>Broadcast</th></tr></thead><tbody>';
+    for (var r = 0; r < rows.length; r++) {
+      var i = rows[r];
+      if (r > 0 && i - rows[r - 1] > 1) h += '<tr class="gap"><td colspan="5">&hellip; ' + fmt(i - rows[r - 1] - 1) + ' more subnets &hellip;</td></tr>';
+      var s = sn.base + i * sn.size, e = s + sn.size - 1, f, l, b;
+      if (sn.size >= 4) { f = toDotted(s + 1); l = toDotted(e - 1); b = toDotted(e); }
+      else if (sn.size === 2) { f = toDotted(s); l = toDotted(e); b = 'n/a (point-to-point)'; }
+      else { f = 'n/a'; l = 'n/a'; b = toDotted(s); }
+      var me = (i === sn.idx);
+      h += '<tr' + (me ? ' class="me"' : '') + '><td>' + fmt(i + 1) + '</td><td>' + toDotted(s) + '</td><td>' + f + '</td><td>' + l + '</td><td>' + b + (me ? ' &nbsp;&#9668; your address' : '') + '</td></tr>';
+    }
+    tbl.innerHTML = h + '</tbody></table>';
+  }
+
+  /* ---------- Main render ---------- */
   function render() {
     var p = parseInt(slider.value, 10);
     var ip = parseIP(ipEl.value);
@@ -213,18 +296,16 @@ input[type=range]{width:100%;accent-color:var(--accent-blue);}
     var net = (ip & mask) >>> 0;
     var hostPart = (ip & ~mask) >>> 0;
     var bc = (net | (~mask >>> 0)) >>> 0;
-    var total = Math.pow(2, h), usable = total - 2;
+    var total = Math.pow(2, h), usable = Math.max(0, total - 2);
     var first = net + 1, last = bc - 1;
 
-    // Flags: type + class, range hint, then default-mask note
     var info = classify(ip);
     var flagHtml = '<span class="flag ' + info.type + '">' + info.label + '</span>' +
       '<span class="flag cls">' + info.cls + '</span>' +
       '<span class="flag hint">' + info.cls + ' = first octet ' + info.k.range + '</span>';
     document.getElementById('flags').innerHTML = flagHtml;
-    document.getElementById('classnote').innerHTML = classNote(info, p);
+    document.getElementById('classnote').innerHTML = classNote(info, p, usable);
 
-    // Bits
     var bin = toBin32(ip), html = '';
     for (var o = 0; o < 4; o++) {
       html += '<div class="octet">';
@@ -240,7 +321,6 @@ input[type=range]{width:100%;accent-color:var(--accent-blue);}
     document.getElementById('hb').textContent = h;
     document.getElementById('dec-row').innerHTML = toDotted(ip).split('.').map(function (x) { return '<span>' + x + '</span>'; }).join('<span>.</span>');
 
-    // Results
     document.getElementById('r-mask').textContent = toDotted(mask);
     document.getElementById('r-maskbin').textContent = toBin32(mask).match(/.{8}/g).join('.');
     document.getElementById('r-net').textContent = toDotted(net);
@@ -252,17 +332,18 @@ input[type=range]{width:100%;accent-color:var(--accent-blue);}
     document.getElementById('r-total').textContent = fmt(total);
     document.getElementById('r-usable').textContent = fmt(usable);
 
-    // Why -2
+    var sn = subnetInfo(ip, p, info.k);
+    renderSubnets(ip, p, info, sn);
+
     document.getElementById('why2').innerHTML =
       'With <strong>' + h + '</strong> host bits there are 2<sup>' + h + '</sup> = <strong>' + fmt(total) + '</strong> possible combinations. Two are reserved:' +
       '<ul><li><strong>All host bits 0</strong> = the <strong>Network ID</strong> (<code>' + toDotted(net) + '</code>). It names the subnet itself, so no device can use it.</li>' +
       '<li><strong>All host bits 1</strong> = the <strong>Broadcast</strong> (<code>' + toDotted(bc) + '</code>). Packets sent here reach every host, so no device can use it.</li></ul>' +
-      fmt(total) + ' &minus; 2 = <strong>' + fmt(usable) + '</strong> usable hosts. (Special cases: /31 is used for point-to-point links and /32 is a single host, so the rule is not applied there. This tool stops at /30.)';
+      fmt(total) + ' &minus; 2 = <strong>' + fmt(usable) + ' usable hosts per subnet</strong>. (Special cases: /31 is used for point-to-point links and /32 is a single host, so the rule is not applied there. This tool stops at /30.)';
 
-    // What changed
     var lines = [];
     if (prev === null) {
-      lines.push('Starting point: <code>' + toDotted(ip) + '/' + p + '</code>. The first <strong>' + p + '</strong> bits identify the network and the last <strong>' + h + '</strong> bits identify the host. Move the slider to see what happens.');
+      lines.push('Starting point: <code>' + toDotted(ip) + '/' + p + '</code>. The first <strong>' + p + '</strong> bits identify the network and the last <strong>' + h + '</strong> bits identify the host, which gives <strong>' + fmt(usable) + ' usable hosts per subnet</strong>. Move the slider to see what happens.');
     } else {
       if (prev.ip !== ip) {
         lines.push('The IP address changed from <code>' + toDotted(prev.ip) + '</code> to <code>' + toDotted(ip) + '</code>. The mask is the same, so the network bits decide whether it still lands in the same subnet: ' +
@@ -283,17 +364,21 @@ input[type=range]{width:100%;accent-color:var(--accent-blue);}
         lines.push('The mask changed from <code>' + toDotted(prev.mask) + '</code> to <code>' + toDotted(mask) + '</code>. Network ID ' +
           (prev.net === net ? 'stayed <code>' + toDotted(net) + '</code> (the boundary moved but the masked bits happen to give the same result).' : 'went from <code>' + toDotted(prev.net) + '</code> to <code>' + toDotted(net) + '</code> because the mask now keeps ' + (d > 0 ? 'more' : 'fewer') + ' of the IP\'s bits.') +
           ' The Host ID (the leftover bits) went from <code>' + toDotted(prev.hostPart) + '</code> to <code>' + toDotted(hostPart) + '</code>.');
-        lines.push('Tradeoff: ' + (d > 0 ? 'more subnets, fewer hosts per subnet.' : 'fewer subnets, more hosts per subnet.'));
+        lines.push('Tradeoff: ' + (d > 0 ? 'more subnets, fewer hosts per subnet.' : 'fewer subnets, more hosts per subnet.') + ' Now <strong>' + fmt(usable) + ' usable hosts per subnet</strong> (was ' + fmt(prev.usable) + ').');
+      }
+      if (sn && prev.sn && sn.count > 1 && prev.sn.idx !== sn.idx) {
+        lines.push('Your address moved from subnet #' + fmt(prev.sn.idx + 1) + ' to subnet #' + fmt(sn.idx + 1) + ' of ' + fmt(sn.count) + '.');
       }
       if (lines.length === 0) lines.push('Nothing changed. Try moving the slider or editing the IP address.');
     }
     document.getElementById('explain').innerHTML = '<ul>' + lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>';
 
-    prev = { ip: ip, p: p, mask: mask, net: net, hostPart: hostPart, total: total, usable: usable, cls: info.cls };
+    prev = { ip: ip, p: p, mask: mask, net: net, hostPart: hostPart, total: total, usable: usable, cls: info.cls, sn: sn };
   }
 
   slider.addEventListener('input', render);
   ipEl.addEventListener('input', render);
+  allEl.addEventListener('change', render);
   document.querySelectorAll('.quick .btn').forEach(function (b) {
     b.addEventListener('click', function () { slider.value = b.getAttribute('data-p'); render(); });
   });
